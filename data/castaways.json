@@ -4,7 +4,7 @@
   "location": "Mamanuca Islands, Fiji",
   "premiere": "2026-09-23",
   "episodesAired": 10,
-  "lastUpdated": "2026-12-03T02:29:14+00:00",
+  "lastUpdated": "2026-12-03T03:04:22+00:00",
   "source": "https://en.wikipedia.org/wiki/Survivor_51",
   "tribes": {
     "savu": {
@@ -170,10 +170,10 @@
       "photo": "images/castaways/cristian.jpg",
       "wikiLastName": "Chavez",
       "originalTribe": "savu",
-      "tribe": "tovuto",
-      "status": "voted_out",
-      "finish": "13th voted out",
-      "day": null,
+      "tribe": "savu",
+      "status": "jury",
+      "finish": "13th voted out 6th jury member",
+      "day": 21,
       "episodeOut": null,
       "bootOrder": 15,
       "manualOverride": false
