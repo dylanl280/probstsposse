@@ -4,7 +4,7 @@
   "location": "Mamanuca Islands, Fiji",
   "premiere": "2026-09-23",
   "episodesAired": 12,
-  "lastUpdated": "2026-12-10T02:15:27+00:00",
+  "lastUpdated": "2026-12-10T02:30:46+00:00",
   "source": "https://en.wikipedia.org/wiki/Survivor_51",
   "tribes": {
     "savu": {
@@ -81,11 +81,11 @@
       "wikiLastName": "Nguyen",
       "originalTribe": "toka",
       "tribe": "tovuto",
-      "status": "active",
-      "finish": null,
-      "day": null,
+      "status": "jury",
+      "finish": "14th voted out 7th jury member",
+      "day": 23,
       "episodeOut": null,
-      "bootOrder": null,
+      "bootOrder": 16,
       "manualOverride": false
     },
     {
