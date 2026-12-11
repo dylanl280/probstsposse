@@ -56,14 +56,44 @@ dispatch() {
   return 1
 }
 
+SITE_URL="https://dylanl280.github.io/probstsposse"
+
+# Retry stale publishes on subsequent syncs. Give active deploys and recently
+# completed attempts time to finish publishing before requesting another one.
+heal_deploy() {
+  local live pending
+  live=$(curl -fsS --max-time 20 "$SITE_URL/data/castaways.json?t=$(date +%s)") || return 0
+  if [[ "$live" == "$(<data/castaways.json)" ]]; then
+    return 0
+  fi
+
+  if ! pending=$(gh run list --workflow "$WORKFLOW" --branch main --limit 30 \
+    --json displayTitle,status,updatedAt \
+    --jq 'any(.[]; .displayTitle == "Deploy site" and (.status != "completed" or (now - (.updatedAt | fromdateiso8601)) < 900))'); then
+    echo "::warning::Could not check recent Pages deploys; the next sync will try again."
+    return 0
+  fi
+  if [ "$pending" = true ]; then
+    echo "The live castaway data differs from main and a deploy is active or recently finished."
+    return 0
+  fi
+  if dispatch -f mode=deploy; then
+    echo "The live castaway data differs from main: requested a fresh deploy."
+  else
+    echo "::warning::Could not request a fresh deploy; the next sync will try again."
+  fi
+}
+
 sync_once() {
   git pull --quiet --rebase origin main || return 1
   if ! "$PYTHON" scripts/update_status.py; then
     git checkout --quiet -- data/castaways.json
+    heal_deploy
     return 1
   fi
   checks_ok=$((checks_ok + 1))
   if git diff --quiet -- data/castaways.json; then
+    heal_deploy
     return 0
   fi
   git add data/castaways.json

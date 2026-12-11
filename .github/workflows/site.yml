@@ -1,4 +1,5 @@
 name: Sync statuses & deploy
+run-name: ${{ (github.event_name == 'push' || inputs.mode == 'deploy') && 'Deploy site' || 'Sync statuses' }}
 
 on:
   push:
@@ -51,12 +52,15 @@ jobs:
     # deploy-only run: pushes made with the workflow's own token don't start one themselves.
     if: github.event_name == 'push' || inputs.mode == 'deploy'
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     concurrency:
       group: pages
       cancel-in-progress: false
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.retry_deployment.outputs.page_url || steps.deployment.outputs.page_url }}
+    env:
+      PAGES_ARTIFACT: github-pages-${{ github.run_attempt }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -74,7 +78,25 @@ jobs:
 
       - uses: actions/upload-pages-artifact@v3
         with:
+          name: ${{ env.PAGES_ARTIFACT }}
           path: _site
+
+      # Pages can take time to see an uploaded artifact.
+      - name: Give the uploaded artifact time to become visible
+        run: sleep 10
 
       - id: deployment
         uses: actions/deploy-pages@v4
+        continue-on-error: true
+        with:
+          artifact_name: ${{ env.PAGES_ARTIFACT }}
+
+      - name: Wait before retrying Pages
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 60
+
+      - id: retry_deployment
+        if: steps.deployment.outcome == 'failure'
+        uses: actions/deploy-pages@v4
+        with:
+          artifact_name: ${{ env.PAGES_ARTIFACT }}
