@@ -1,10 +1,11 @@
-"""Checks the real page in a headless browser: scoring, the standings layout, the ceremony,
-the motion and sound switches, and what happens when something goes wrong.
+"""Checks the real page in a headless browser: scoring, the layout, the ceremony, the motion and
+sound switches, the archive, and what happens when something goes wrong.
 
 Run everything with: python -m unittest discover -s tests
 
 The season data comes from tests/data/season-51 (the final result), not from data/, so
-these tests keep working when the site moves on to a new season.
+these tests keep working when the site moves on to a new season. The archive tests also read
+data/seasons/51, which never changes.
 """
 
 import copy
@@ -22,6 +23,16 @@ from serve import Server
 SEASON_51 = {name: json.loads((Path(__file__).parent / "data/season-51" / f"{name}.json").read_text(encoding="utf-8"))
              for name in ("castaways", "draft")}
 FINALISTS = ("sharonda", "eric", "devin")
+FINAL_RESULT = [
+    ["🏆 Champion", "Kiah", "1 pt"],
+    ["2", "Jude", "1 pt"],
+    ["3", "Surya", "0 pts"],
+    ["4", "Allie Scott", "0 pts"],
+    ["5", "Dylan", "0 pts"],
+    ["6", "Melissa", "0 pts"],
+    ["7", "Allie Salvucci", "0 pts"],
+    ["8", "Ellie", "0 pts"],
+]
 
 # Compares where the text and pictures really are, not the cells around them
 STANDINGS_LAYOUT = """
@@ -65,6 +76,14 @@ def mid_season():
     return season(**{who: STILL_IN for who in FINALISTS})
 
 
+def season_52():
+    """A new season with nobody out yet. It borrows Season 51's cast and picks."""
+    data = season(**{castaway["id"]: STILL_IN for castaway in SEASON_51["castaways"]["castaways"]})
+    data["castaways"].update(season=52, title="Survivor 52", location="Somewhere, Fiji", episodesAired=0,
+                             source="https://en.wikipedia.org/wiki/Survivor_52")
+    return data
+
+
 def draft_picks(data, player, winner, *others):
     entry = next(p for p in data["draft"]["players"] if p["name"] == player)
     entry.update(winner=winner, finalThree=[winner, *others])
@@ -103,16 +122,7 @@ class SiteTest(unittest.TestCase):
 class ScoringTests(SiteTest):
     def test_season_51_final_result(self):
         self.open()
-        self.assertEqual(self.standings(), [
-            ["🏆 Champion", "Kiah", "1 pt"],
-            ["2", "Jude", "1 pt"],
-            ["3", "Surya", "0 pts"],
-            ["4", "Allie Scott", "0 pts"],
-            ["5", "Dylan", "0 pts"],
-            ["6", "Melissa", "0 pts"],
-            ["7", "Allie Salvucci", "0 pts"],
-            ["8", "Ellie", "0 pts"],
-        ])
+        self.assertEqual(self.standings(), FINAL_RESULT)
 
     def test_picking_the_winner_beats_having_more_points(self):
         data = draft_picks(season(), "Ellie", "sharonda", "rob", "kilby")
@@ -149,21 +159,34 @@ class LayoutTests(SiteTest):
                     self.assertEqual(self.browser.js(STANDINGS_LAYOUT), [])
 
     def test_headline_boxes_hold_their_text(self):
-        self.open(draft_picks(season(), "Allie Salvucci", "sharonda", "eric", "devin"))
-        for width in self.WIDTHS:
-            with self.subTest(width=width):
-                self.browser.size(width)
-                self.assertEqual(self.browser.js("""return [...document.querySelectorAll(".stat__value")]
-                    .filter((value) => value.scrollWidth > value.clientWidth).map((value) => value.textContent)"""), [])
+        for query in ("", "?season=51"):
+            self.open(draft_picks(season(), "Allie Salvucci", "sharonda", "eric", "devin"), query)
+            for width in self.WIDTHS:
+                with self.subTest(query, width=width):
+                    self.browser.size(width)
+                    self.assertEqual(self.browser.js("""return [...document.querySelectorAll(".stat__value")]
+                        .filter((value) => value.scrollWidth > value.clientWidth).map((value) => value.textContent)"""), [])
 
     def test_page_never_scrolls_sideways(self):
-        self.open()
-        for width in self.WIDTHS:
-            if width < 355:
-                continue   # known: the nav is 22px too wide at 320px
-            with self.subTest(width=width):
-                self.browser.size(width)
-                self.assertLessEqual(self.browser.js("return document.documentElement.scrollWidth - document.documentElement.clientWidth"), 0)
+        for query in ("", "?season=51"):
+            self.open(query=query)
+            for width in self.WIDTHS:
+                if width < 355:
+                    continue   # known: the nav is 22px too wide at 320px
+                with self.subTest(query, width=width):
+                    self.browser.size(width)
+                    self.assertLessEqual(self.browser.js("return document.documentElement.scrollWidth - document.documentElement.clientWidth"), 0)
+
+    def test_nav_links_are_never_cut_off(self):
+        for query in ("", "?season=51"):
+            self.open(query=query)
+            self.browser.wait_for("document.querySelectorAll('.nav__link:not([hidden])').length === 8")
+            for width in (375, 768, 901, 960, 1024, 1100, 1170, 1171, 1200, 1280, 1299, 1300, 1366, 1440, 1920):
+                with self.subTest(query, width=width):
+                    self.browser.size(width)
+                    self.assertLessEqual(self.browser.js("""const strip = document.getElementById("nav-links");
+                        return strip.scrollWidth - strip.clientWidth"""), 0)
+                    self.assertEqual(self.browser.js("return document.getElementById('nav-menu-btn').offsetWidth > 0"), width <= 1170)
 
 
 class CeremonyTests(SiteTest):
@@ -247,6 +270,109 @@ class SwitchTests(SiteTest):
         self.open()
         self.assertEqual(self.browser.js("""return [document.documentElement.dataset.theme ?? "dark",
             document.getElementById("sound-toggle").getAttribute("aria-pressed")]"""), ["dark", "false"])
+
+
+class ArchiveTests(SiteTest):
+    """?season=51, seen while Season 52 is on."""
+
+    REQUESTS = """return performance.getEntriesByType("resource").map((entry) => new URL(entry.name).pathname)
+        .filter((path) => path.startsWith("/data/")).sort()"""
+    SAVED = ["/data/seasons.json", "/data/seasons/51/castaways.json", "/data/seasons/51/draft.json"]
+
+    def open(self, query="?season=51", data=None, **options):
+        super().open(data or season_52(), query, **options)
+
+    def test_shows_the_saved_season(self):
+        self.open()
+        self.assertEqual(self.standings(), FINAL_RESULT)
+        self.assertEqual(self.browser.js("return document.title"), "Season 51 Draft · Probst's Posse")
+        self.assertTrue(self.text("#hero-stats .stat:last-child").endswith("2026Finale"))
+        self.assertIn("Survivor 51 archive", self.text("#archive-bar"))
+        self.assertEqual([self.browser.js(f"return document.querySelectorAll('{card}').length")
+                          for card in (".player-card", ".boot", ".cast-card")], [8, 18, 21])
+
+    def test_every_photo_comes_from_the_archive(self):
+        self.open()
+        self.assertEqual(self.browser.js("""
+            const photos = [...document.querySelectorAll("main img")];
+            photos.forEach((img) => { img.loading = "eager"; });
+            await Promise.all(photos.map((img) => img.decode().catch(() => {})));
+            return photos.filter((img) => !img.naturalWidth || !img.getAttribute("src").startsWith("images/seasons/51/"))
+                .map((img) => img.src)"""), [])
+
+    def test_shows_every_tribe(self):
+        self.open()
+        self.assertEqual(self.browser.js("""return [...document.querySelectorAll(".tribe")].map((tribe) =>
+            [tribe.querySelector(".tribe__title").textContent, tribe.querySelectorAll(".castaway").length])"""),
+                         [["Tovuto", 13], ["Savu", 5], ["Toka", 2], ["Dina", 1]])
+
+    def test_loads_once_and_never_asks_github(self):
+        self.open(fast=True)
+        time.sleep(4)   # the current season checks again after 3 seconds at this speed
+        self.browser.js("document.dispatchEvent(new Event('visibilitychange'))")
+        time.sleep(0.5)
+        self.assertEqual(self.browser.js(self.REQUESTS), self.SAVED)
+        self.assertEqual(self.browser.js("return window.githubCalls"), 0)
+
+    def test_ceremony_plays_only_when_asked_for(self):
+        self.browser.reduced_motion(False)
+        self.open()
+        self.browser.js("localStorage.setItem('posse:s51:seenBoot', '1')")
+        self.open()
+        time.sleep(2)
+        self.assertFalse(self.browser.js(f"return Boolean({CEREMONY_OPEN})"))
+        self.assertEqual(self.browser.js("return localStorage.getItem('posse:s51:seenBoot')"), "1")
+        self.browser.js("document.querySelector('[data-council=jelly]').click()")
+        self.browser.wait_for(CEREMONY_OPEN)
+        self.open("?season=51&council=latest")
+        self.browser.wait_for(CEREMONY_OPEN)
+        self.assertEqual(self.text("#council-name"), 'Angelica "Jelly" Loblack')
+
+    def test_links_lead_in_and_back_out(self):
+        links = """return [...document.querySelectorAll("#archive-link, #current-link, #archive-bar a")]
+            .filter((link) => link.offsetParent).map((link) => [link.textContent.trim(), link.href])"""
+        self.open("")
+        self.browser.wait_for("!document.getElementById('archive-link').hidden")
+        self.assertEqual(self.browser.js(links), [["Season 51 Draft", self.server.url + "?season=51"]])
+        self.open()
+        self.assertEqual(self.browser.js(links), [["Current season", self.server.url],
+                                                  ["Back to the current season →", self.server.url]])
+
+    def test_current_season_works_without_the_archive_list(self):
+        for answer in (503, "silent", {"seasons": []}, {}):
+            with self.subTest(answer):
+                self.open("", seasons=answer)
+                time.sleep(0.3)
+                self.assertEqual(len(self.standings()), 8)
+                self.assertEqual(self.text("#error"), "")
+                self.assertTrue(self.browser.js("return document.getElementById('archive-link').hidden"))
+
+    def test_archive_link_waits_for_the_list_instead_of_showing_another_season(self):
+        self.open(seasons=503, fast=True, until=".notice")
+        self.assertIn("Couldn't load the season data", self.text("#error"))
+        self.assertEqual(self.browser.js(self.REQUESTS), [])
+        saved = {"seasons": [{"season": 51, "label": "Season 51 Draft", "title": "Survivor 51",
+                              "finale": "2026-12-16", "path": "data/seasons/51/"}]}
+        self.browser.js(f"window.fakeAnswers.seasons = {json.dumps(saved)}")
+        self.browser.wait_for("document.querySelector('.standings__table')")
+        self.assertEqual(self.standings(), FINAL_RESULT)
+        self.assertEqual(self.text("#error"), "")
+
+    def test_season_without_an_archive(self):
+        self.open("?season=99")
+        self.assertIn("There's no saved draft for that season", self.text("#error"))
+        self.assertIn("Survivor 52", self.text("#hero-eyebrow"))
+        self.open("?season=52")   # the season that is on now
+        self.assertEqual(self.text("#error"), "")
+
+    def test_current_season_is_named_from_its_data(self):
+        self.open("")
+        self.assertEqual(self.browser.js("return document.title"), "Probst's Posse · Survivor 52 Draft")
+        self.assertEqual(self.text("#hero-eyebrow"), "Survivor 52 · Somewhere, Fiji")
+        self.assertEqual(self.text("#cast-lede"), "All 21 castaways of Survivor 52.")
+        self.assertIn("our Survivor 52 draft", self.text("#hero-subtitle"))
+        self.assertEqual(self.browser.js("return document.querySelector('#footer-updated a').href"),
+                         "https://en.wikipedia.org/wiki/Survivor_52")
 
 
 def sync_run(minutes_ago, status="completed", title="Sync statuses"):

@@ -36,7 +36,11 @@
     blue: { color: "var(--tovuto-blue)", ink: "#fff" },
   };
 
-  let state = { cast: null, draft: null, rows: null, castFilter: "all", loaded: "", lastChecked: null, live: false, notice: "" };
+  let state = { cast: null, draft: null, rows: null, castFilter: "all", loaded: "", lastChecked: null, live: false, notice: "",
+    seasons: null, archive: null };   // archive: the entry from data/seasons.json being shown, if any
+
+  // ?season=51 shows that season's saved draft instead of the current one
+  const wantedSeason = new URLSearchParams(location.search).get("season");
 
   // js/fx.js is optional polish: if it failed to load, everything still renders
   const FX = window.PosseFX || null;
@@ -113,7 +117,7 @@
     const ids = new Set(state.cast.castaways.map((c) => c.id));
     return state.draft.players.flatMap((p) =>
       [...new Set([p.winner, ...p.finalThree])].filter((id) => !ids.has(id)).map((id) =>
-        `${p.name}'s pick “${id ?? ""}” isn't in the cast, so the standings may be wrong. Check the spelling in data/draft.json.`));
+        `${p.name}'s pick “${id ?? ""}” isn't in the cast, so the standings may be wrong. Check the spelling in ${dataFolder()}draft.json.`));
   }
 
   function statusPill(c) {
@@ -284,8 +288,54 @@
     if (animate && FX) {
       box.querySelectorAll("[data-count]").forEach((el, i) => FX.countUp(el, 300 + i * 80));
     }
-    $("footer-updated").innerHTML = `Statuses sync automatically from <a href="https://en.wikipedia.org/wiki/Survivor_51" rel="noopener">Wikipedia</a>`
-      + (state.cast.lastUpdated ? ` · last change ${esc(formatTime(state.cast.lastUpdated))}` : "") + ".";
+  }
+
+  const NUMBER_WORDS = ["No", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve"];
+
+  /** The titles and intros that name the season, so a new season needs no edits in index.html. */
+  function renderSeasonText() {
+    const { cast, archive } = state;
+    const players = NUMBER_WORDS[state.draft.players.length] || String(state.draft.players.length);
+    const summary = `${players} players, ${players.toLowerCase()} winner picks, one Sole Survivor.`;
+    const wikipedia = `<a href="${esc(cast.source)}" rel="noopener">Wikipedia</a>`;
+    document.title = archive ? `${archive.label} · Probst's Posse` : `Probst's Posse · ${cast.title} Draft`;
+    $("hero-eyebrow").textContent = [cast.title, cast.location].filter(Boolean).join(" · ");
+    $("hero-subtitle").textContent = archive
+      ? `Final results of our ${cast.title} draft. ${summary}`
+      : `${summary} Live standings for our ${cast.title} draft, updated after every Tribal Council.`;
+    $("draft-lede").textContent = archive
+      ? "Every player's winner pick and final three, and how they all finished."
+      : "Every player's winner pick and final three, with live castaway status.";
+    $("tribes-lede").textContent = archive
+      ? "Every castaway, on the last tribe they belonged to. Those who left the game are shown in grey."
+      : "Current tribe lineups. Castaways who have left the game are shown in grey.";
+    $("cast-lede").textContent = `All ${cast.castaways.length} castaways of ${cast.title}.`;
+    $("footer-updated").innerHTML = archive
+      ? `Final results, saved after the finale. Data from ${wikipedia}.`
+      : `Statuses sync automatically from ${wikipedia}`
+        + (cast.lastUpdated ? ` · last change ${esc(formatTime(cast.lastUpdated))}` : "") + ".";
+  }
+
+  /** The nav link to the latest saved draft or, inside the archive, the way back out of it. */
+  function renderSeasonLinks() {
+    const { seasons, archive } = state;
+    const url = (s) => `./?season=${encodeURIComponent(s.season)}`;
+    const latest = seasons[seasons.length - 1];
+    const link = $("archive-link");
+    link.hidden = Boolean(archive) || !latest;
+    if (latest) {
+      link.href = url(latest);
+      link.querySelector("span").textContent = latest.label;
+    }
+    $("current-link").hidden = !archive;
+    $("archive-bar").hidden = !archive;
+    if (!archive) return;
+    const others = seasons.filter((s) => s !== archive).map((s) => `<a href="${esc(url(s))}">${esc(s.label)}</a>`);
+    $("archive-bar").innerHTML = `
+      <div class="container archive-bar__inner">
+        <span><strong>${esc(archive.title)} archive</strong> · Final results</span>
+        <span class="archive-bar__links">${others.join("")}<a href="./">Back to the current season <span aria-hidden="true">→</span></a></span>
+      </div>`;
   }
 
   /** Names and dates are set smaller than the numbers, so they fit their box. */
@@ -299,6 +349,7 @@
 
   /** The last headline number: what the Wikipedia sync is up to. */
   function syncStat() {
+    if (state.archive) return [statWords(formatDate(state.archive.finale)), "Finale"];
     if (!seasonOver()) {
       if (state.live) return [`<span class="live-dot"></span>Live`, "Checking every 5 min"];
       if (state.lastChecked) return [statWords(formatTime(state.lastChecked)), "Last checked"];
@@ -311,6 +362,11 @@
     return iso
       ? new Date(iso).toLocaleString(undefined, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })
       : "—";
+  }
+
+  /** A date without a time, like "2026-12-16", in the visitor's own format. */
+  function formatDate(day) {
+    return new Date(day).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
   }
 
   function renderStandings(rows) {
@@ -418,6 +474,10 @@
     const cast = state.cast.castaways;
     const order = [];
     cast.forEach((c) => { if (!statusOf(c).out && !order.includes(c.tribe)) order.push(c.tribe); });
+    // The archive also shows the tribes with nobody left
+    if (state.archive) {
+      order.push(...Object.keys(state.cast.tribes).filter((t) => !order.includes(t) && cast.some((c) => c.tribe === t)));
+    }
 
     $("tribes-grid").innerHTML = order.map((tribeId) => {
       const tribe = state.cast.tribes[tribeId] || {};
@@ -425,11 +485,17 @@
       const active = members.filter((c) => !statusOf(c).out);
       const gone = members.filter((c) => statusOf(c).out).sort((a, b) => a.bootOrder - b.bootOrder);
       const colorClass = tribe.color ? ` tribe--${esc(tribe.color)}` : "";
+      const wideClass = state.archive && active.length ? " tribe--wide" : "";
+      const meta = [
+        active.length && `${active.length} ${seasonOver() ? "in the final three" : "remaining"}`,
+        gone.length && `${gone.length} out`,
+        tribe.meaning,
+      ].filter(Boolean).join(" · ");
       return `
-        <article class="card tribe${colorClass}${reveal}" style="${tribe.color ? "" : tribeStyle(tribeId)}">
+        <article class="card tribe${colorClass}${wideClass}${reveal}" style="${tribe.color ? "" : tribeStyle(tribeId)}">
           <div class="tribe__head">
             <h3 class="tribe__title">${esc(tribeName(tribeId))}</h3>
-            <div class="tribe__meta">${active.length} ${seasonOver() ? "in the final three" : "remaining"}${gone.length ? ` · ${gone.length} out` : ""}${tribe.meaning ? ` · ${esc(tribe.meaning)}` : ""}</div>
+            <div class="tribe__meta">${esc(meta)}</div>
           </div>
           <div class="tribe__body">
             ${[...active, ...gone].map((c) => castawayBlock(c)).join("")}
@@ -501,6 +567,7 @@
     reveal = FX && !isUpdate ? " reveal" : "";
     const settle = FX && isUpdate ? FX.trackRows("#standings-table tbody tr[data-key]") : null;
     $("standings-table").classList.toggle("is-entering", !isUpdate);
+    renderSeasonText();
     renderHero(!isUpdate);
     renderStandings(rows);
     renderDraft(rows);
@@ -638,19 +705,37 @@
     $("error").innerHTML = html;
   }
 
+  const dataFolder = () => (state.archive ? state.archive.path : "data/");
+
+  /** The saved drafts, from data/seasons.json. */
+  async function loadSeasons() {
+    if (state.seasons) return;
+    const { seasons } = JSON.parse(await fetchText(`data/seasons.json?t=${Date.now()}`, DATA_TIMEOUT_MS));
+    state.archive = seasons.find((s) => String(s.season) === wantedSeason) || null;
+    state.seasons = seasons;
+    renderSeasonLinks();
+  }
+
+  /** Tells someone who followed a link to a season with no saved draft what they're looking at. */
+  function seasonProblems() {
+    if (!wantedSeason || state.archive || wantedSeason === String(state.cast.season)) return [];
+    return [`There's no saved draft for that season, so this is the current one, ${state.cast.title}.`];
+  }
+
   /** Puts new season data on the page, with a ceremony for anyone who has just left. */
   async function update(cast, draft) {
     const isUpdate = Boolean(state.rows);
     state.cast = cast;
     state.draft = draft;
     try {
-      let queue = Council ? unseenBoots() : [];
+      // Everyone in the archive left long ago: a ceremony plays there only when asked for
+      let queue = Council && !state.archive ? unseenBoots() : [];
       if (Council && !isUpdate && !queue.length) queue = councilFromUrl();
       const show = () => Council.play(queue.map(councilData)).catch(() => {});
       // Live update: the ceremony first, then the standings change behind it
       if (queue.length && isUpdate) await show();
       renderAll();
-      notice(...pickProblems());
+      notice(...seasonProblems(), ...pickProblems());
       // First render: let the page arrive, then the ceremony
       if (queue.length && !isUpdate) setTimeout(show, 1400);
     } catch (err) {
@@ -662,14 +747,20 @@
   let loading = false, timer = 0;
 
   async function load() {
-    if (loading) return;
+    // A saved season never changes, so it loads only once
+    const done = () => Boolean(state.archive && state.cast);
+    if (loading || done()) return;
     // Nobody is looking at a hidden tab: it catches up the moment it is shown again
     if (document.hidden && state.cast) return;
     loading = true;
     let next = RETRY_MS;
     try {
+      const seasons = loadSeasons();
+      // Only an archive link has to wait for the list; the current season works without it
+      if (wantedSeason) await seasons;
+      else seasons.catch((err) => console.error(err));
       const files = await Promise.all(["castaways", "draft"].map((name) =>
-        fetchText(`data/${name}.json?t=${Date.now()}`, DATA_TIMEOUT_MS)));
+        fetchText(`${dataFolder()}${name}.json?t=${Date.now()}`, DATA_TIMEOUT_MS)));
       const loaded = files.join();
       if (loaded !== state.loaded) {
         await update(...files.map((text) => JSON.parse(text)));
@@ -687,7 +778,7 @@
     } finally {
       loading = false;
       clearTimeout(timer);
-      timer = setTimeout(load, next);
+      if (!done()) timer = setTimeout(load, next);
     }
   }
 
