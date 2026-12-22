@@ -3,6 +3,8 @@
 Reads the "Contestants" table (tribe + finish for each castaway) and the episode
 list (to map elimination days to episodes). Bios and photos are never touched.
 Castaways with "manualOverride": true are skipped so hand edits always win.
+Up to two exits can be reversed after 30 minutes without a Wikipedia edit.
+Use --allow-revive to bypass both limits for a verified correction.
 
 Standard library only. Usage: python scripts/update_status.py [--dry-run] [--allow-revive]
 """
@@ -13,26 +15,64 @@ import math
 import re
 import sys
 import urllib.request
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
+from http.client import HTTPException
 from pathlib import Path
-from urllib.parse import quote, unquote, urlsplit
+from urllib.parse import quote, unquote, urlencode, urlsplit
 
 USER_AGENT = "ProbstsPosseDraftTracker/1.0 (https://github.com/dylanl280/probstsposse)"
 DATA_FILE = Path(__file__).resolve().parent.parent / "data" / "castaways.json"
 SYNCED_FIELDS = ("tribe", "originalTribe", "status", "finish", "day", "episodeOut", "bootOrder")
 SORT_NAME = re.compile(r"\{\{\s*sortname\s*\|([^|}]*)\|([^|}]*)", re.I)
+REDIRECT = re.compile(r"^[\s\ufeff]*#redirect\b\s*:?\s*", re.I)
+REVISION_WAIT = timedelta(minutes=30)
+MAX_REVIVALS = 2
 
 
-def wiki_url(data):
+def wiki_title(data):
     path = urlsplit(data.get("source") or "").path
-    page = unquote(path.rstrip("/").rsplit("/", 1)[-1]) or f"Survivor_{data['season']}"
-    return f"https://en.wikipedia.org/w/index.php?title={quote(page, safe='')}&action=raw"
+    return unquote(path.rstrip("/").rsplit("/", 1)[-1]) or f"Survivor_{data['season']}"
 
 
 def fetch_wikitext(url):
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
     with urllib.request.urlopen(req, timeout=30) as resp:
         return resp.read().decode("utf-8")
+
+
+def fetch_season(title):
+    """Follow at most one raw wikitext redirect and keep the resolved page title."""
+    for attempt in range(2):
+        url = f"https://en.wikipedia.org/w/index.php?title={quote(title, safe='')}&action=raw"
+        text = fetch_wikitext(url)
+        redirect = REDIRECT.match(text)
+        if not redirect:
+            rows = parse_contestants(text)
+            if attempt and not rows:
+                raise ValueError(f"Wikipedia redirect target {title!r} has no Contestants table")
+            return title, text, rows
+        if attempt:
+            raise ValueError(f"Wikipedia redirect target {title!r} is another redirect")
+        link = re.match(r"\[\[([^\]#|\n]+)(?:[#|][^\]\n]*)?\]\]", text[redirect.end():])
+        if not link or not link[1].strip():
+            raise ValueError(f"invalid Wikipedia redirect on {title!r}")
+        title = link[1].strip()
+
+
+def latest_revision_time(title):
+    """An unavailable or malformed timestamp cannot establish that the page has settled."""
+    query = urlencode({
+        "action": "query", "titles": title, "prop": "revisions", "rvprop": "timestamp",
+        "rvlimit": 1, "format": "json", "formatversion": 2,
+    })
+    req = urllib.request.Request(f"https://en.wikipedia.org/w/api.php?{query}", headers={"User-Agent": USER_AGENT})
+    try:
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            page = json.load(resp)["query"]["pages"][0]
+        timestamp = datetime.fromisoformat(page["revisions"][0]["timestamp"])
+        return timestamp if timestamp.tzinfo is not None else None
+    except (OSError, HTTPException, KeyError, IndexError, TypeError, ValueError):
+        return None
 
 
 def split_outside_templates(text, sep):
@@ -194,7 +234,7 @@ def status_from_finish(finish):
     f = finish.lower()
     if "sole survivor" in f:
         return "winner"
-    if re.search(r"\brunners?[- ]up\b", f):
+    if re.search(r"\brunners?[- ]ups?\b", f):
         return "finalist"
     if "evacuated" in f:
         return "medevac"
@@ -236,10 +276,9 @@ def main():
     dry_run = "--dry-run" in sys.argv
     allow_revive = "--allow-revive" in sys.argv
     data = json.loads(DATA_FILE.read_text(encoding="utf-8"))
-    wikitext = fetch_wikitext(wiki_url(data))
     try:
-        rows = parse_contestants(wikitext)
-    except ValueError as exc:
+        title, wikitext, rows = fetch_season(wiki_title(data))
+    except (OSError, HTTPException, ValueError) as exc:
         sys.exit(f"ERROR: {exc}")
     if not rows:
         notice = "Wikipedia has no Contestants table."
@@ -251,23 +290,40 @@ def main():
 
     by_last = {c["wikiLastName"].lower(): c for c in data["castaways"]}
     by_first = {c["shortName"].lower(): c for c in data["castaways"]}
-    matches, reserved_orders = [], set()
+    matches, revivals, protected = [], [], []
     for row in rows:
         castaway = by_last.get(row["last"].lower()) or by_first.get(row["first"].lower())
         if not castaway:
             print(f"WARN: no castaway matches Wikipedia row {row['first']} {row['last']}")
             continue
         status = status_from_finish(row["finish"])
-        preserve = not allow_revive and status == "active" and castaway.get("status", "active") != "active"
-        if preserve and castaway.get("bootOrder") is not None:
-            reserved_orders.add(castaway["bootOrder"])
-        matches.append((row, castaway, status, preserve))
+        matches.append((row, castaway, status))
+        if status == "active" and castaway.get("status", "active") != "active":
+            if castaway.get("manualOverride"):
+                protected.append(castaway)
+            elif castaway not in revivals:
+                revivals.append(castaway)
 
     if len(matches) < math.ceil(0.85 * len(data["castaways"])):
         sys.exit(f"ERROR: only matched {len(matches)} contestant rows; Wikipedia layout may have changed")
 
+    # Check the whole batch before touching any results, including unrelated new exits.
+    if revivals and not allow_revive:
+        if len(revivals) > MAX_REVIVALS:
+            sys.exit(f"ERROR: Wikipedia would return {len(revivals)} castaways to active; refusing to sync.")
+        revised = latest_revision_time(title)
+        if revised is None or datetime.now(timezone.utc) - revised < REVISION_WAIT:
+            reason = ("could not verify the latest revision time" if revised is None
+                      else "the latest revision is less than 30 minutes old")
+            for castaway in revivals:
+                print(f"::warning::Wikipedia would return {castaway['shortName']} to active; "
+                      f"keeping the existing result because {reason}.")
+            protected.extend(revivals)
+
+    reserved_orders = {c["bootOrder"] for c in protected if c.get("bootOrder") is not None}
     boot_order, changes = 0, []
-    for row, castaway, status, preserve in matches:
+    for row, castaway, status in matches:
+        preserve = castaway in protected
         # Wikipedia lists contestants in finish order, earliest out first
         if status != "active" or (preserve and castaway.get("bootOrder") is None):
             boot_order += 1
@@ -275,7 +331,6 @@ def main():
             while boot_order in reserved_orders:
                 boot_order += 1
         if preserve:
-            print(f"::warning::Wikipedia would return {castaway['shortName']} to active; keeping the existing result.")
             continue
         update = {
             "originalTribe": row["originalTribe"] or castaway["originalTribe"],
