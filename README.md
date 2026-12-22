@@ -15,12 +15,23 @@ A static site (no build step, no database) that tracks our Survivor 51 draft.
 | `js/council.js` | The torch-snuffing ceremony for each elimination, and its optional sound. Optional, like `fx.js` |
 | `css/global.css` | Design tokens (Survivor palette, buff colors, dark and Day themes) and the main styles |
 | `css/council.css` | Textures, the Boot Order "Tribal Council" band and the ceremony styles |
-| `scripts/update_status.py` | Pulls statuses from the Survivor 51 Wikipedia page |
+| `scripts/update_status.py` | Pulls statuses from the season's Wikipedia page in `data/castaways.json` |
+| `scripts/freeze_season.py` | Saves a finished season's cast, draft and photos in the archive |
+| `scripts/check_seasons.py` | Checks each archived season's files, picks, winner and photo paths |
 | `scripts/sync.sh` | Decides how to run the scraper: once, or as the episode-night watcher |
 | `.github/workflows/site.yml` | Starts the sync on a schedule and deploys to GitHub Pages |
 
 Preview links: `?theme=light` or `?theme=dark` shows a theme without saving it, and
 `?council=latest` (or `?council=<castaway id>`) replays a torch-snuffing ceremony.
+
+## Seasons and the archive
+
+The home page shows the season in `data/castaways.json` and `data/draft.json`.
+For a past draft, use the season link in the nav. **Season 51 Draft** opens `?season=51`.
+
+Each `?season=<n>` view uses a frozen copy of the data in `data/seasons/<n>/` and its own
+photos in `images/seasons/<n>/`. The list lives in `data/seasons.json`. The scraper never
+touches frozen seasons.
 
 ## Keeping statuses current
 
@@ -37,6 +48,12 @@ So the schedule is only a set of chances to start, and `scripts/sync.sh` does th
 When a check finds a change it commits `data/castaways.json` and requests a deploy.
 Open pages refresh their data every 5 minutes, or every minute while the watcher is
 running (the page header shows "Live").
+
+Sometimes a Wikipedia edit briefly makes someone who's out look active again. The scraper
+waits until the page has gone 30 minutes without an edit before bringing them back. If it
+can't check the latest edit time, it keeps their result. If more than two castaways would
+come back at once, the whole sync stops without saving changes. Use `--allow-revive` only
+for a correction Dylan has checked. It skips both limits.
 
 ## Fixing a status by hand
 
@@ -59,3 +76,21 @@ To force a sync now: **Actions → Sync statuses & deploy → Run workflow**, an
 - Tiebreaker: whoever's winner pick lasted longer. At the finale the runner-up beats the 2nd runner-up (jury votes).
 - Still tied (the jury tied the two losing finalists): the better combined finish of all three picks.
 - Nobody picked the winner → most points is champion.
+
+## Starting Season 52
+
+1. Run `python scripts/check_seasons.py` and look for `OK`. Open `?season=51` in the
+   preview and check the standings, picks and photos before replacing anything.
+2. Replace `data/castaways.json` with the new cast. Set `"season": 52`, `title`, `location`,
+   `premiere`, `"source": "https://en.wikipedia.org/wiki/Survivor_52"` and `"episodesAired": 0`.
+   List the new tribes in `tribes` by ID, with `name`, `color` and `meaning` for each.
+   Set every castaway's `tribe` and `originalTribe` to their starting tribe's ID.
+   Give every castaway `"status": "active"` and put their photos in `images/castaways/`.
+3. Once step 1 passes, remove the Season 51 photos from `images/castaways/`. Keep any
+   filenames Season 52 reuses. The archive has its own copies.
+4. Replace `data/draft.json` with everyone's new picks.
+5. Have Claude add the new buff colors to `css/global.css` and `TRIBE_COLORS` in `js/app.js`.
+6. Have Claude update the `og:` tags and `<meta name="description">` in `index.html`.
+   Social previews can't run JavaScript, so those tags stay hardcoded.
+7. After the finale, run `python scripts/freeze_season.py 52 --finale <date>` with the
+   finale date in `YYYY-MM-DD` format. Run `python scripts/check_seasons.py` again.
