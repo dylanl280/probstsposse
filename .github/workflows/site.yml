@@ -19,24 +19,24 @@ on:
     # are only chances to start. The timing lives in scripts/sync.sh: the first run to
     # start on Wednesday stays alive and re-checks Wikipedia every 5 minutes until
     # Thursday 06:00, so a single scheduled run that day is enough to cover the episode.
+    # In the off-season these runs end within seconds, without checking Wikipedia.
     # Times are UTC. Odd minutes on purpose: the top of the hour is the busiest slot.
     - cron: "23 * * * *"            # baseline: hourly, all week
     - cron: "8,38,53 * * * 3"       # all of Wednesday: extra chances to start the watcher
     - cron: "8,38,53 0-5 * * 4"     # ...through 1am ET Thursday (episodes air Wednesdays at 8pm ET)
 
-permissions:
-  contents: write
-  pages: write
-  id-token: write
-  actions: write
+permissions: {}      # each job asks for only what it needs
 
 jobs:
   sync:
     if: github.event_name != 'push' && inputs.mode != 'deploy'
+    permissions:
+      contents: write     # commit new statuses
+      actions: write      # request a deploy, or hand over to the next watcher
     runs-on: ubuntu-latest
     timeout-minutes: 355
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: main
 
@@ -51,6 +51,10 @@ jobs:
     # Pushes deploy directly. When a sync changes the data it commits, then requests a
     # deploy-only run: pushes made with the workflow's own token don't start one themselves.
     if: github.event_name == 'push' || inputs.mode == 'deploy'
+    permissions:
+      contents: read
+      pages: write
+      id-token: write     # proves to Pages that this workflow built the site
     runs-on: ubuntu-latest
     timeout-minutes: 25
     concurrency:
@@ -62,7 +66,7 @@ jobs:
     env:
       PAGES_ARTIFACT: github-pages-${{ github.run_attempt }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: main
 
@@ -70,13 +74,12 @@ jobs:
         run: |
           mkdir _site
           cp -r index.html css js data images _site/
-          touch _site/.nojekyll
           # Bust browser caches so each deploy's CSS/JS loads immediately
           sed -i "s/?v=dev/?v=$(git rev-parse --short HEAD)/g" _site/index.html
 
-      - uses: actions/configure-pages@v5
+      - uses: actions/configure-pages@v6
 
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           name: ${{ env.PAGES_ARTIFACT }}
           path: _site
@@ -86,7 +89,7 @@ jobs:
         run: sleep 10
 
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
         continue-on-error: true
         with:
           artifact_name: ${{ env.PAGES_ARTIFACT }}
@@ -97,6 +100,6 @@ jobs:
 
       - id: retry_deployment
         if: steps.deployment.outcome == 'failure'
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
         with:
           artifact_name: ${{ env.PAGES_ARTIFACT }}

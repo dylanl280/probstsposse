@@ -44,6 +44,9 @@ So the schedule is only a set of chances to start, and `scripts/sync.sh` does th
   5 minutes until Thursday 06:00 UTC (1am Eastern), handing over to a fresh run before
   GitHub's 6-hour job limit. Only one watcher runs at a time. Starting that early means a
   single scheduled run on Wednesday is enough to cover the episode.
+- **In the off-season** scheduled runs don't check Wikipedia at all. That means before the
+  `premiere` date in `data/castaways.json`, and once the season is saved in the archive.
+  Runs you start by hand always check.
 
 When a check finds a change it commits `data/castaways.json` and requests a deploy.
 Open pages refresh their data every 5 minutes, or every minute while the watcher is
@@ -92,5 +95,7 @@ To force a sync now: **Actions → Sync statuses & deploy → Run workflow**, an
 5. Have Claude add the new buff colors to `css/global.css` and `TRIBE_COLORS` in `js/app.js`.
 6. Have Claude update the `og:` tags and `<meta name="description">` in `index.html`.
    Social previews can't run JavaScript, so those tags stay hardcoded.
-7. After the finale, run `python scripts/freeze_season.py 52 --finale <date>` with the
+7. On GitHub, open **Actions → Sync statuses & deploy**. GitHub turns schedules off after
+   60 days without activity in the repo. If you see an **Enable workflow** button, click it.
+8. After the finale, run `python scripts/freeze_season.py 52 --finale <date>` with the
    finale date in `YYYY-MM-DD` format. Run `python scripts/check_seasons.py` again.
