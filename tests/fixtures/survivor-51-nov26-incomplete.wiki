@@ -1,0 +1,1147 @@
+{{pp|small=yes}}
+{{Short description|Season of television series}}
+{{Infobox television season
+| bgcolor              = #04A9E5
+| season_number        = 51
+| image                = Survivor 51 logo.png
+| image_alt            = 
+| caption              = 
+| module1              = {{Infobox reality competition season
+| presenter            = [[Jeff Probst]]
+| num_days             = 26
+| num_survivors        = 21
+| winner               = 
+| runner_up            = 
+| location             = [[Mamanuca Islands]], [[Fiji]]
+}}
+| num_episodes         = 10<!--increment when new episode airs -->
+| network              = [[CBS]]
+| first_aired          = {{Start date|2026|09|23}}
+| last_aired           = present
+| film_start           = {{Start date|2026|04|18}}
+| film_end             = {{End date|2026|05|13}}<ref>{{Cite web |title=''Survivor 51'' Calendar|url=https://www.truedorktimes.com/s51/calendar.htm |publisher=True Dork Times |last=Pitman |first=Jeff |date=April 20, 2026 |access-date=May 17, 2026}}</ref>
+| prev_season          = ''[[Survivor 50: In the Hands of the Fans|In the Hands of the Fans]]''
+| next_season          = 
+| episode_list         = List of Survivor (American TV series) episodes (seasons 41–present)
+}}
+'''''Survivor 51''''' is the 51st season of the American competitive reality television series [[Survivor (American TV series)|''Survivor'']]. It premiered on September 23, 2026<ref name=":0" /> on [[CBS]] in the [[United States]]. It was the 19th consecutive season to be filmed in the [[Mamanuca Islands]] in [[Fiji]].
+
+==Format==
+{{Main|Survivor (American TV series)#Format and rules}}
+''[[Survivor (American TV series)|Survivor]]'' is a [[reality television]] show based on the Swedish show ''[[Robinson (TV series)|Expedition Robinson]]'', created by [[Mark Burnett]] and [[Charlie Parsons]].<ref name="avclub history">{{cite web |url=https://www.avclub.com/article/survivors-first-alliance-changed-gameand-reality-t-236577 |title=Survivor's first "alliance" changed the game—and reality TV |first=Noel |last=Murray |date=May 17, 2016 |access-date=May 17, 2016 |work=[[The A.V. Club]] |archive-date=May 18, 2016 |archive-url=https://web.archive.org/web/20160518094236/http://www.avclub.com/article/survivors-first-alliance-changed-gameand-reality-t-236577 |url-status=live}}</ref> The series follows a number of participants isolated in a remote location, where they must provide food, fire, and shelter.<ref name="avclub history"/> One by one, a participant is removed from the series by plurality vote, with challenges held to give a reward (ranging from living- and food-related prizes to a car) and immunity from being voted out of the series.<ref name=rules>{{Cite book |title=The Psychology of Survivor - Google Books |isbn=9781935251385 |pages=2–11 |publisher=BenBella Books |date=July 11, 2007 |access-date=December 30, 2021 |url=https://books.google.com/books?id=FdrILXwh7nEC |archive-date=December 31, 2021 |archive-url=https://web.archive.org/web/20211231095031/https://www.google.co.uk/books/edition/The_Psychology_of_Survivor/FdrILXwh7nEC?hl=en&gbpv=0 |url-status=live }}</ref> The last remaining player receives a prize of $1,000,000.<ref name=rules/>
+
+==Contestants==
+The twenty-one castaways were officially announced on August 26, 2026,<ref>{{Cite web |last=Blair |first=Caroline |title=Meet the Cast of ''Survivor'' Season 51 |url=https://people.com/survivor-season-51-cast-12068979 |access-date=November 10, 2026 |website=People}}</ref> starting out with an "uneven men and women"—eleven women and ten men—said host and producer [[Jeff Probst]] in ''[[The Hollywood Reporter]]'' interview.<ref>{{Cite interview |first=Jeff |last=Probst |author-link=Jeff Probst |interviewer-last=Terrones |interviewer-first=Terry |date=2026-09-22 |title=Jeff Probst Reveals Major ‘Survivor 51’ Twist — and It Could Change the Game for Years (Exclusive) |url=https://www.hollywoodreporter.com/tv/tv-features/jeff-probst-reveals-survivor-51-twist-1236706626/ |access-date=2026-11-10 |website=The Hollywood Reporter |language=en-US}}</ref> This is the first ''Survivor'' season to start with an odd number of castaways since ''[[Survivor: Fiji]].''{{Original research inline|date=November 2026|reason=Perhaps the WP:OR policy applies, and reliable source verifying this may be needed.}} Notable cast members this season include actor [[Devin Way]], voice actress [[Ana Sani]], and former [[NXT (WWE brand)|WWE NXT]] wrestler Brady Booker.<ref name="parade">{{cite magazine|url=https://parade.com/tv/survivor-51-cast-2026 |title=''Survivor 51'' Cast Revealed: Meet the 21 New Contestants — Including a Former WWE Superstar and ''Grey's Anatomy'' Star|magazine=Parade|last=Bloom|first=Mike|date=August 26, 2026|access-date=August 26, 2026}}</ref><ref name="EW">{{cite magazine|url=https://ew.com/survivor-51-cast-revealed-12068720 |title=Meet the cast of ''Survivor 51''|magazine=Entertainment Weekly|last=Ross|first=Dalton|date=August 26, 2026|access-date=August 26, 2026}}</ref><ref>{{Cite web |last=Currier |first=Joseph |date=2026-05-20 |title=Former WWE NXT wrestler reportedly cast on 'Survivor 51' |url=https://www.f4wonline.com/news/aew/brady-booker-reportedly-cast-on-survivor-51/ |access-date=2026-08-31 |website=F4W/WON |language=en-GB}}</ref><ref name="Variety">{{cite magazine |last=Hailu |first=Selome |date=August 26, 2026 |title=''Survivor 51'': Meet the 21 New Castaways, Including a ''Grey's Anatomy'' Actor, the Voice of Strawberry Shortcake, a Pro Wrestler and a Yankees Exec |url=https://variety.com/lists/survivor-51-cast-greys-anatomy-strawberry-shortcake/ |access-date=September 21, 2026 |magazine=Variety}}</ref> 
+
+{| class="wikitable sortable" style="text-align:center;"
+|+List of ''Survivor 51'' contestants
+! rowspan="2" scope="col" |Contestant
+! rowspan="2" scope="cpl" |Age
+! rowspan="2" scope="col" class="unsortable"|From
+! colspan="4" scope="colgroup" |Tribe
+! colspan="2" scope="col" class="unsortable" |Finish
+|-
+! scope="col" | Original
+! scope="col" | {{nowrap|Post-mutiny}}
+! scope="col" | Switched
+! scope="col" class="unsortable" | Merged
+! scope="col" | Placement
+! scope="col" class="unsortable" | Day
+|-
+!scope="row" style=text-align:left| {{sortname|Aaliyah|Puglia|nolink=1}}
+|24
+|[[Providence, Rhode Island|Providence,<br>Rhode Island]]
+| {{stribe|toka}}
+| rowspan="3" bgcolor="darkgray" |
+| rowspan="4" bgcolor="darkgray" |
+| rowspan="8" bgcolor="darkgray" |
+| 1st voted out
+| {{nowrap|Day 3}}
+|-
+!scope="row" style=text-align:left| {{sortname|Ana|Sani|}}
+|34
+|[[Toronto|Toronto,<br>Ontario]]
+| rowspan="2" {{stribe|savu}}
+| 2nd voted out
+| {{nowrap|Day 5}}
+|-
+!scope="row" style=text-align:left| {{sortname|Rob|Antonson|nolink=1}}
+|40
+|[[Cumberland, Rhode Island|Cumberland,<br>Rhode Island]]
+| Quit
+| {{nowrap|Day 6}}
+|-
+!scope="row" style=text-align:left| {{sortname|Patt|Cannaday|nolink=1}}
+|33
+|[[Washington, D.C.|Washington,<br>D.C.]]
+| rowspan="2" {{stribe|toka}}
+| rowspan="2" {{stribe|toka}}
+| 3rd voted out
+| {{nowrap|Day 7}}
+|-
+!scope="row" style=text-align:left| {{sortname|Jenna|Doore|nolink=1}}
+|30
+|[[Toledo, Ohio|Toledo,<br>Ohio]]
+| rowspan="2" {{stribe|savu}}
+| 4th voted out
+| {{nowrap|Day 9}}
+|-
+!scope="row" style=text-align:left| {{sortname|Alexis|Levine|nolink=1}}
+|34
+|[[Atlanta|Atlanta,<br>Georgia]]
+| rowspan="3" {{stribe|savu}}
+| rowspan="3" {{stribe|savu}}
+| 5th voted out
+| rowspan="2"| {{nowrap|Day 10}}
+|-
+!scope="row" style=text-align:left| {{sortname|Linnea|Capobianco|nolink=1}}
+|25
+|[[Jersey City, New Jersey|Jersey City,<br>New Jersey]]
+| {{stribe|dina}}
+| 6th voted out
+|-
+!scope="row" style=text-align:left| {{sortname|Ori|Jean-Charles|nolink=1}}
+|27
+|[[Spring Valley, New York|Spring Valley,<br>New York]]
+| {{stribe|savu}}
+| 7th voted out
+| Day 12
+|-
+!scope="row" style=text-align:left| {{sortname|Brady|Booker|nolink=1}}
+|27
+|[[Knoxville, Tennessee|Knoxville,<br>Tennessee]]
+| {{stribe|toka}}
+| {{stribe|toka}}
+| rowspan="2" {{stribe|toka}}
+| rowspan="13" {{stribe|tovuto}}
+| 8th voted out<br />Withdrew from jury{{efn|name=Brady|On Day 15, Brady withdrew from the jury following an injury he received earlier in the game.}}
+| Day 14
+|-
+!scope="row" style=text-align:left| {{sortname|Kristin|Flickinger|nolink=1}}
+|49
+|[[Santa Barbara, California|Santa Barbara,<br>California]]
+| {{stribe|savu}}
+| {{stribe|savu}}
+| rowspan="2"| {{nowrap|9th & 10th voted out}}<br />{{nowrap|1st & 2nd jury members}}
+| rowspan="2"|Day 15
+|-
+!scope="row" style=text-align:left| {{sortname|Danny|Kilby|nolink=1}}
+|30
+|[[London, Ontario|London,<br>Ontario]]
+| rowspan="3" {{stribe|toka}}
+| rowspan="3" {{stribe|toka}}
+| rowspan="2" {{stribe|dina}}
+|-
+!scope="row" style=text-align:left| {{sortname|Lewis|Kelly|nolink=1}}
+|28
+|[[Corozal, Puerto Rico|Corozal,<br>Puerto Rico]]
+| {{nowrap|Eliminated}}{{efn|name=Coin Flip|Lewis volunteered to participate in the "Million Dollar Coin Flip" and therefore had to flip a coin at Tribal Council; he lost, and was eliminated from the game.}}<br />{{nowrap|3rd jury member}}
+| Day 17
+|-
+!scope="row" style=text-align:left| {{sortname|Maggie|Nestor|nolink=1}}
+|40
+|[[Charles Town, West Virginia|Charles Town,<br>West Virginia]]
+| {{stribe|toka}}
+| 11th voted out<br />{{nowrap|4th jury member}}
+| {{nowrap|Day 18}}
+|-
+!scope="row" style=text-align:left| {{sortname|Cristian|Chavez|nolink=1}}
+|26
+|[[Salt Lake City|Salt Lake City,<br>Utah]]
+| {{stribe|savu}}
+| {{stribe|savu}}
+| {{stribe|dina}}
+|
+|
+|-
+!scope="row" style=text-align:left| {{sortname|Sharonda|Cox|nolink=1}}
+|34
+|[[Richmond, Kentucky|Richmond,<br>Kentucky]]
+| {{stribe|savu}}
+| {{stribe|savu}}
+| {{stribe|dina}}
+|
+|
+|-
+!scope="row" style=text-align:left| {{sortname|Carter|Krull|nolink=1}}
+|24
+|[[Sioux Falls, South Dakota|Sioux Falls,<br>South Dakota]]
+| {{stribe|savu}}
+| {{stribe|toka}}
+| {{stribe|toka}}
+|
+|
+|-
+!scope="row" style=text-align:left| {{sortname|Angelica "Jelly"|Loblack|nolink=1}}
+|29
+|[[Bloomington, Indiana|Bloomington,<br>Indiana]]
+| {{stribe|toka}}
+| {{stribe|toka}}
+| {{stribe|savu}}
+|
+|
+|-
+!scope="row" style=text-align:left| {{sortname|Eric|Macksoud|nolink=1}}
+|34
+|[[Windsor Locks, Connecticut|Windsor Locks,<br>Connecticut]]
+| {{stribe|savu}}
+| {{stribe|savu}}
+| {{stribe|dina}}
+|
+|
+|-
+!scope="row" style=text-align:left| {{sortname|Thien An|Nguyen|nolink=1}}
+|24
+|[[Fort Worth, Texas|Fort Worth,<br>Texas]]
+| {{stribe|toka}}
+| {{stribe|toka}}
+| {{stribe|toka}}
+|
+|
+|-
+!scope="row" style=text-align:left| {{sortname|Mike|Pinsky|nolink=1}}
+|32
+|[[New York City|New York City,<br>New York]]
+| {{stribe|toka}}
+| {{stribe|toka}}
+| {{stribe|toka}}
+|
+|
+|-
+!scope="row" style=text-align:left| {{sortname|Devin|Way}}
+|33
+|[[Los Angeles|Los Angeles,<br>California]]
+| {{stribe|toka}}
+| {{stribe|toka}}
+| {{stribe|savu}}
+|
+|
+|}
+{{notelist}}
+
+==Season summary==
+[[File:Mamanuca Islands - panoramio (1).jpg|thumb|right|300px|The season filmed in the [[Mamanuca Islands]] of [[Fiji]].]]
+
+{| class="wikitable nowrap" style="margin:auto; text-align:center;"
+|+''Survivor 51'' season summary
+! colspan="3" scope="col" | Episode
+! colspan="2" scope="col" | Challenge winner(s)
+! scope="col" rowspan="2"| Journey
+! colspan="2" scope="col" | Eliminated
+|-
+! scope="col" | No.
+! scope="col" | Title
+! scope="col" | Air date
+! scope="col" | Reward
+! scope="col" | Immunity
+! scope="col" | Tribe
+! scope="col" | Player
+|-
+! 1
+| align="left"| "[[#ep728|Permanent Uncertainty]]"
+| align="left"| September 23, 2026
+| {{stribe|none|''None''}}
+| {{stribe|savu}}
+| {{stribe|None|Lewis<br />(None)}}{{efn|Lewis volunteered to go on a solo journey. As a result, he was sent to Exile Island and later joined the tribe that lost the subsequent Immunity Challenge: Toka.}}
+| {{stribe|toka}}
+| Aaliyah
+|-
+! 2
+| align="left"| "[[#ep729|Weaponized Honesty]]"
+| align="left"| September 30, 2026
+| {{stribe|toka}}
+| {{stribe|toka}}
+| rowspan="2" {{stribe|none|''None''}}
+| {{stribe|savu}}
+| Ana
+|-
+! rowspan="3"|3
+| rowspan="3" align="left"| "[[#ep730|What I'm Smellin' Is Stinky]]"
+| rowspan="3" align="left"| October 7, 2026
+| colspan="2" {{stribe|none|''None''}}
+| {{stribe|savu}}
+| Rob
+|-
+| colspan="2" rowspan="2" {{stribe|savu}}
+| {{stribe|savu|Carter<br />(Savu)}}
+| rowspan="2" {{stribe|toka}}
+| rowspan="2"| Patt
+|-
+| {{stribe|toka|Devin<br />(Toka)}}
+|-
+! rowspan="2"| 4
+| rowspan="2" align="left"| "[[#ep731|That's the Magic of Survivor]]"
+| rowspan="2" align="left"| October 14, 2026
+| colspan="2" {{stribe|dina}}
+| rowspan="2" {{stribe|none|''None''}}
+| rowspan="2" {{stribe|savu}}
+| rowspan="2"| Jenna
+|-
+| colspan="2" {{stribe|toka}}
+|-
+! rowspan="2"| 5
+| rowspan="2" align="left"| "[[#ep732|Not Here to Get a Pedicure]]"
+| rowspan="2" align="left"| October 21, 2026
+| rowspan="2" colspan="2"; {{stribe|toka|Toka}}{{efn|name=ep5|This challenge was for reward and immunity. All the members of Toka partook in the reward except Maggie, who was selected to go on a journey to visit one of the opposing tribes.}}
+| rowspan="2" {{stribe|toka|Maggie<br />(Toka)}}{{efn|name=ep5}}
+| {{stribe|savu}}
+| Alexis
+|-
+| {{stribe|dina}}
+| Linnea
+|-
+! rowspan="4"|6
+| rowspan="4" align="left"| "[[#ep733|I Love Crying]]"
+| rowspan="4" align="left"| October 28, 2026
+| rowspan="4" {{stribe|none|''None''}}
+| rowspan="2" {{stribe|toka}}
+| {{stribe|toka|Kristin<br />(Toka)}}
+| rowspan="4" {{stribe|savu}}
+| rowspan="4"| Ori
+|-
+| rowspan="2" {{stribe|savu|Ori<br />(Savu)}}
+|-
+| rowspan="2" {{stribe|dina}}
+|-
+| {{stribe|dina|Sharonda<br />(Dina)}}
+|-
+! 7
+| align="left"| "[[#ep734|The Girl at the Prom]]"
+| align="left"| November 4, 2026
+| Brady, Carter, Devin,<br />Eric, Jelly, Kilby, Lewis,<br /> Maggie, Mike, {{nowrap|Thien An}}
+| Mike
+| {{stribe|none|''None''}}
+| rowspan="5" {{stribe|tovuto}}
+| Brady
+|-
+! 8
+| align="left"| "[[#ep735|Load the Ark, Two by Two]]"
+| align="left"| November 11, 2026
+| Lewis & Sharonda{{efn|name=double|On Day 15, castaways were paired up and would win the challenge as a pair. In addition, one of those same pairings would be voted out together, although votes would be cast on an individual basis.}}<br />[Jelly, Kristin]{{efn|In addition to immunity, Lewis and Sharonda won reward for themselves and two other castaways of their choice; they chose Jelly and Kristin.}}
+| Lewis & Sharonda{{efn|name=double}}
+| Cristian
+| Kilby & Kristin{{efn|name=double}}
+|-
+! 9
+| align="left"| "[[#ep736|Wilder Than a Cat in a Bathtub]]"
+| align="left"| November 18, 2026
+| Devin, Eric, Lewis,<br />Mike, {{nowrap|Thien An}}
+| Carter
+| rowspan="3" {{stribe|none|''None''}}
+| Lewis
+|-
+! rowspan="2"| 10
+| rowspan="2" align="left"| "[[#ep737|Sorting Hogs]]"
+| rowspan="2" align="left"| November 25, 2026
+| Mike<br />[Cristian, Maggie, Sharonda]{{efn|In addition to immunity, Mike won reward for himself and three other castaways of his choice; he chose Crisitan, Maggie and Sharonda.}}
+| Mike
+| Maggie
+|-
+| {{stribe|none|''None''}}
+| Cristian
+| Carter
+|-
+! 11
+| align="left"| "[[#ep738|My Fangs Feel A Little Sharp Today]]"
+| align="left"| December 2, 2026
+|
+|
+|
+|
+|
+|-
+! 12
+| align="left"| "[[#ep739|My Time Is Up]]"
+| align="left"| December 9, 2026
+|
+|
+|
+|
+|
+|-
+<!--
+! 13
+| align="left"| "[[#ep740|Episode 13]]"
+| align="left"| December 16, 2026
+|
+|
+|
+|
+|
+-->
+|}
+<!-- :''In the case of multiple tribes or castaways who win reward or immunity, they are listed in order of finish, or alphabetically where it was a team effort; where one or more castaway(s) won and invited others, the invitees are in brackets.'' -->
+;Notes
+{{notelist}}
+
+==Episodes==
+{{see also|Lists of Survivor (American TV series) episodes}}
+<onlyinclude>{{#invoke:Episode table|main|dontclose=y
+|background = #04A9E5
+|overall    = 5
+|season     = 6
+|title      = 40
+|titleR     = <ref name="The Futon Critic" /><ref name="Zap2it Season 51">{{cite web|url=https://tvlistings.gracenote.com/overview-affiliates.html?programSeriesId=SH00367078&tabName=guide&season=51|title=''Survivor'' Season 51 Episode Guide|website=[[Zap2it]]}}</ref>
+|aux1       = 10
+|aux2       = 10
+|airdate    = 1r
+|airdateR   = <ref name="The Futon Critic" /><ref name="Zap2it Season 51" />
+|country    = U.S.
+|viewers    = 10
+|aux1T      = Day(s)
+|aux2T      = Rating/share<br>(18–49)
+}}
+{{#invoke:Episode list|sublist|Survivor 51
+| EpisodeNumber   = 728
+| EpisodeNumber2  = 1
+| Title           = Permanent Uncertainty
+| OriginalAirDate = {{Start date|2026|09|23}}
+| Aux1            = Days 1–3
+| Aux2            = 0.8/12<ref name="51.01">{{cite web |url= https://www.thetvratingsguide.com/2026/10/wednesday-tv-ratings-92326-survivor.html|title= Wednesday TV Ratings 9/23/26: ''Survivor'' Returns Well Below Season 50 but Ahead of Season 49 Launch, ''99 to Beat'' Premieres Near Series Low, ''Big Brother'' and ''The Voice'' Dip|website=The TV Ratings Guide|access-date=October 8, 2026}}</ref>
+| Viewers         = 4.38<ref name="51.01"/>
+| ShortSummary    = [[Jeff Probst]] welcomes the 21 new castaways to ''Survivor'' and reveals that they will be playing with "permanent uncertainty". The castaways are then marooned together on one beach with limited supplies and no set tribal lines. The players discover a sign informing them that not everyone will start the game together, as they must agree on one person to begin the game on their own. Lewis volunteers to go on the journey.
+
+*'''Journey:''' Lewis goes on a journey and is sent to Exile Island. On Day 2, he must chop down a thick mast within a set time limit to claim the Hidden Immunity Idol at the top. However, Lewis fails to chop down the mast before time runs out and is unsuccessful in earning the idol.
+
+Back on the beach, a helicopter arrives. Aaliyah, Devin, Jelly, and Ori solidify an alliance, dubbed the "Helicopter Alliance", bringing up Sharonda as a fifth member. The helicopter drops off a bag containing their tribe buffs, revealing the new tribe divisions: Savu consisting of Alexis, Ana, Carter, Cristian, Eric, Kristin, Linnea, Ori, Rob, and Sharonda, and Toka consisting of Aaliyah, Brady, Devin, Jelly, Jenna, Kilby, Maggie, Mike, Patt, and Thien An.
+
+Each tribe nominates one member to negotiate with the other tribe for supplies. Kristin and Kilby are selected from their respective tribes and agree to split the supplies. Savu takes the fishing gear, flint, machete, and pot, while Toka takes the camping and shelter-building supplies.
+
+At Toka, Jenna struggles to open up to her tribemates. Aaliyah, Devin, and Jelly reconnect, solidifying their half of the Helicopter Alliance. Brady and Devin grow closer and discuss targeting Jenna first. Devin also spreads around camp that Jenna may be lying about her profession.
+
+At Savu, Ori and Sharonda solidify their half of the Helicopter Alliance, hoping to keep their connection a secret. Eric begins to rub his fellow tribemates the wrong way, which Rob takes advantage of by painting a bigger target on him. The next morning, Rob finds a Hidden Immunity Idol.
+
+Before the Immunity Challenge, Probst welcomes the castaways to the "Open Era", explaining that anything from past ''Survivor'' seasons could be brought into play. The castaways are informed that the coin flip from ''[[Survivor 50: In the Hands of the Fans]]'' is back in play. The coin flip could increase the prize pot to $2,000,000 or eliminate the player who chooses to flip the coin. If the player is eliminated, the money rolls over to the subsequent season.
+
+* '''Immunity Challenge:''' Tribes must race through intersecting obstacles to untie five bags containing balls. Once they retrieve all five balls, they must push them through a vertical chute to release a key. Players then use the key to unlock six heavy crates and push them underneath a cargo net to create a staircase. After all tribe members climb the staircase, two players must assemble a logo puzzle to win immunity.
+
+Savu wins immunity, sending Toka to the first Tribal Council. Devin continues to target Jenna. Some players believe Aaliyah should go after her performance caused the tribe to fall behind during the challenge. Aaliyah and Jelly bring up Brady as a potential future target to Jenna and Patt over his behavior. Believing Jenna did good in the challenge and wanting her to stay, Patt privately informs Jenna that she could be the one going home. Jenna tells Brady about Aaliyah's criticisms of him, which causes him to target Aaliyah. He and Devin disagree over who to vote for.
+
+At Tribal Council, Jenna admits that she struggled to open up during the first few days. Devin boldly reveals that he is voting for Jenna, causing the tribe to whisper and scramble to figure out how to vote. After accidentally saying there is two targets, Patt reveals that the other is Aaliyah, who is shocked at this. Both Aaliyah and Jenna play their Shots in the Dark, but neither is successful. Aaliyah is voted out in a 6–2 vote over Jenna.
+| LineColor       = #04A9E5
+}}
+{{#invoke:Episode list|sublist|Survivor 51
+| EpisodeNumber   = 729
+| EpisodeNumber2  = 2
+| Title           = Weaponized Honesty
+| OriginalAirDate = {{Start date|2026|09|30}}
+| Aux1            = Days 3–5
+| Aux2            = 0.8/11<ref name="51.02">{{cite web |url= https://www.thetvratingsguide.com/2026/10/wednesday-tv-ratings-93026-amazing-race.html?m=1|title= Wednesday TV Ratings 9/30/26: ''The Amazing Race'' Returns Above Any Season 38 Episode, ''Scrubs'' Premieres to Series Lows, ''Survivor'' Rises|website=The TV Ratings Guide|access-date=October 8, 2026}}</ref>
+| Viewers         = 4.69<ref name="51.02"/>
+| ShortSummary    = At Toka, Jenna is grateful to still be in the game, while Brady and Devin discuss their closeness despite being on opposite sides of the vote. Lewis leaves Exile Island and joins Toka. The following day, Brady accidentally chops a piece of his thumb while using the axe. After receiving medical attention, he is treated and allowed to remain in the game.
+
+At Savu, Ana and Alexis discuss Linnea and Sharonda as the tribe's biggest threats. Carter talks to Ana about how he believes Alexis is a threat, being cut off when Alexis walks up to them. Ana lies to Alexis that they were talking about popcorn, which Alexis doesn't believe. This causes Alexis to throw Ana under the bus to Linnea and Sharonda.
+
+*'''Reward Challenge:''' Tribes divide into pairs, with one member of each pair blindfolded. Their partner must guide them over a hinged ramp and through a net obstacle. Next, two blindfolded members must unwind a rope from a log, releasing three sandbags. Finally, three tribe members must assemble a pole and hang the sandbags from a hook. The first tribe to finish wins a reward consisting of a hammock, a mat, pillows, and two tarps.
+
+During the challenge, Kristin injures her foot. After a close finish, Toka wins the reward. Savu returns to camp with Rob expressing frustration with Linnea's performance during the challenge. Toka celebrates their reward win, giving Jelly an opportunity to search for a Hidden Immunity Idol, which she finds. Jelly and Patt discuss forming an alliance with Brady, Devin, and Mike.
+
+*'''Immunity Challenge:''' Tribes must swim out to a floating platform and release a massive ''Survivor'' whale. They must then maneuver the whale and all tribe members over a barrel before dragging it onto the beach beneath an obstacle. Once there, three tribe members must roll three balls down a long table, landing one in each of three holes. The first tribe to finish wins immunity.
+
+Toka wins their first immunity challenge, sending Savu to Tribal Council. At Savu, several tribe members discuss voting out Eric, and Ana volunteers to serve as the decoy vote to prevent Eric from suspecting he is the target as well as build trust with the other tribemates. Linnea and Sharonda overhear Cater and Ori talking about hunting crabs, mistaking their conversation for strategy talk. Rob struggles with being away from his family and considers sacrificing his own game to save Eric. At Tribal Council, Rob pulls Eric aside before the vote to warn him that the tribe is targeting him. However, Ana is voted out in a 6–4 vote over Eric, with Rob unsuccessfully attempting to cast a vote for himself.
+| LineColor       = #04A9E5
+}}
+{{#invoke:Episode list|sublist|Survivor 51
+| EpisodeNumber   = 730
+| EpisodeNumber2  = 3
+| Title           = What I'm Smellin' is Stinky
+| OriginalAirDate = {{Start date|2026|10|07}}
+| Aux1            = Days 5–7
+| Aux2            = 0.8/10<ref name="51.03">{{cite web |url=https://www.thetvratingsguide.com/2026/10/wednesday-tv-ratings-10726-abbott.html|title= Wednesday TV Ratings 10/7/26: ''Abbott Elementary'' Down from Finale but Up from Season 5 Premiere, ''Chicago Med'' and ''Chicago Fire'' Return Significantly Ahead of Previous Season Premieres, ''Survivor'' and ''The Floor'' Dip|website=The TV Ratings Guide|access-date=October 16, 2026}}</ref>
+| Viewers         = 4.60<ref name="51.03"/>
+| ShortSummary    = At Savu, Carter is confused and upset after finding himself on the wrong side of the vote. Rob begins to complain of pain in one of his legs and asks medical to examine him. Medical finds a cut on Rob's foot, but ultimately find nothing that would warrant them to pull him from the game. Despite this, Rob remains worried about infection and quits the game anyway. In confessionals, several of Rob's tribemates suspect his true reasons for quitting was due to his failures at the previous Tribal Council. Before leaving, Rob bequeaths his Hidden Immunity Idol to Carter.
+
+At Toka, Lewis worries about his standing in the tribe after arriving three days late. Devin suspects that Kilby is playing a rat-like game. Patt informs her alliance of Brady, Devin, Jelly, and Mike that Kilby talked trash about Brady to her.
+
+*'''Journey:''' Each tribe must send a member to visit the opposing tribe, with Savu sending Carter and Toka sending Devin. Once aboard the boat, they each receive a clue to an advantage hidden on the opposing tribe's beach. However, the journey comes with an additional decision, as each castaway may choose to mutiny and remain with the opposing tribe as a new member.
+
+At Savu, Devin pulls Sharonda and Ori aside to solidify their Helicopter Alliance. Devin and Sharonda find the extra vote advantage at the water well. At Toka, Carter informs the tribe that Linnea and Sharonda are running Savu. While Carter is away, Lewis searches Carter's bag and discovers the clue to the advantage, prompting Brady and Maggie to find and argue over it. After grabbing it, Brady ultimately gives the extra vote advantage to Maggie. While unsuccessfully looking for the advantage, Carter fails to return to the boat on time and is forced to mutiny to Toka.
+
+*'''Reward/Immunity Challenge:''' Tribe members must crawl through a pile of wood shavings to collect keys. Two players then use the keys to unlock heavy chains wrapped around a crate and retrieve a ladder. Using the ladder, they climb to the top of a tower, where they hoist a bag of coconuts and toss it down the other side to retrieve a key hidden inside. The tribes must then get all their members up a steep platform, where two players assemble a hanging anchor puzzle. The first tribe to finish wins immunity and four egg-laying hens.
+
+During the challenge, Toka squanders its substantial lead during the puzzle, allowing Savu to win immunity and reward. At Toka, Devin and Kilby attempt to resolve their differences, but the conversation instead solidifies Devin's desire to vote Kilby out. Meanwhile, Lewis aligns with Carter. The two newcomers emerge as swing votes, with the other tribe members being divided between Brady, Devin, Jelly, Mike, and Patt on one side and Jenna, Kilby, Maggie, and Thien An on the other. Thien An proposes voting out Patt, seeing her as a social threat. She attempts to recruit Brady, but he remains convinced that Kilby will go. At Tribal Council, Patt is voted out in a 6–5 vote, with Lewis and Carter choosing to go with Thien An's plan.
+| LineColor       = #04A9E5
+}}
+{{#invoke:Episode list|sublist|Survivor 51
+| EpisodeNumber   = 731
+| EpisodeNumber2  = 4
+| Title           = That's the Magic of Survivor
+| OriginalAirDate = {{Start date|2026|10|14}}
+| Aux1            = Days 7–9
+| Aux2            = 0.8/11<ref name="51.04">{{cite web |url=https://www.thetvratingsguide.com/2026/10/wednesday-tv-ratings-101426-floor-jumps.html|title=Wednesday TV Ratings 10/14/26: ''The Floor'' Jumps, ''The Amazing Race'' Also Rises Despite ''Survivor'' Declining, ''Chicago Fire'' and ''Shark Tank'' Down|website=The TV Ratings Guide|access-date=October 24, 2026}}</ref>
+| Viewers         = 4.63<ref name="51.04"/>
+| ShortSummary    = Returning to camp, Brady and his alliance are hurt and upset by Patt's blindside. They search for answers about the vote flip, while the others quietly celebrate taking down the larger alliance. On Day 8, Probst announces a tribe swap that will divide the remaining castaways into three tribes. Alexis, Devin, Jelly, Jenna, and Ori join Savu; Brady, Carter, Kristin, Maggie, Mike, and Thien An join Toka; and Cristian, Eric, Kilby, Lewis, Linnea, and Sharonda form the new Dina tribe.
+
+At Dina, the tribe must start from scratch by building a new camp. Kilby and Eric bond over their difficult starts on their previous tribes, while Lewis struggles with feeling sick and tired. At the new Toka beach, Kristin works to get to know her new tribemates as the only newcomer to the group. She also attempts to smooth things over with Carter following his mutiny. Carter and Thien An secretly form an alliance with hopes of reaching the end together. At Savu, Jenna attempts to smooth things over with Devin, hoping they can remain loyal to original Toka and vote out Alexis or Ori. Meanwhile, sparks fly between Jelly and Ori.
+
+*'''Reward/Immunity Challenge:''' One tribe member closest to the ocean must collect a bucket of water. They then have to work with their tribe to pass the water to each other by throwing it in the air and catching it in their buckets, with the final member eventually dumping the remaining water into a container which, when filled, would drop and release a ball. Two tribe members must then use the ball to complete a circular maze. The first two tribes to finish wins immunity, along with a full ''Survivor'' coffee kit for first place and a jar of iced coffee for second place.
+
+The new Dina tribe finishes first, with Toka coming in second and sending Savu to Tribal Council. Back at camp, Alexis attempts to secure her safety by convincing Ori to vote out either Jelly or Devin, unaware of the Helicopter Alliance between the three. However, Devin continues to view Jenna as the better target over Alexis, while Jelly believes the opposite. At Tribal Council, Jenna is ultimately voted out in a 4–1 vote.
+| LineColor       = #04A9E5
+}}
+{{#invoke:Episode list|sublist|Survivor 51
+| EpisodeNumber   = 732
+| EpisodeNumber2  = 5
+| Title           = Not Here to Get a Pedicure
+| OriginalAirDate = {{Start date|2026|10|21}}
+| Aux1            = Days 9–10
+| Aux2            = 0.9/11<ref name="51.05">{{cite web |url=https://www.thetvratingsguide.com/2026/10/wednesday-tv-ratings-102126-dolly.html|title=Wednesday TV Ratings 10/21/26: Dolly Parton CMA Special Impressive, ''Survivor'' and ''Abbott Elementary'' Hit Season Highs, ''The Floor'' and ''Scrubs'' Decline (Updated with Cable)|website=The TV Ratings Guide|access-date=October 30, 2026}}</ref>
+| Viewers         = 4.97<ref name="51.05" />
+| ShortSummary    = Devin celebrates successfully blindsiding Jenna. Devin, Ori, and Alexis bond by sharing personal stories. Meanwhile, at Dina, Lewis recovers from his illness and attempts to ingratiate himself with the original four Savu members. Kilby and Eric continue to bond. At Toka, Thien An wants to target Mike, but Maggie and Carter want to target Kristin first. Brady is frustrated by Maggie's reluctance to work with him, despite having given her the extra vote.
+
+*'''Reward/Immunity Challenge''': One tribe member must climb a ladder, retrieve a buoy, and jump into the ocean, followed by another tribe member. A third tribe member must then dive down to retrieve a third buoy. Those tribe members must then all balance the buoys on a disc and cross the parallel balance beam together, where a fourth tribe member collects them and must throw them onto different targets. The first tribe to finish wins sweet treats and immunity.
+
+Toka easily wins, meaning that Dina and Savu will be going to Tribal Council. At Toka, they learn that one of them must sacrifice their place in the reward to instead travel to a different tribe. Carter randomly draws Maggie's name to go on the journey. On the boat, she learns that she can give one person an extra vote, to which she chooses to visit Dina because she is worried that her allies Kilby and Lewis are in danger.
+
+At Savu, Alexis wants to target Devin and attempts to convince Jelly to join her and Ori in this. Jelly is conflicted between turning on the Helicopter Alliance and voting out a person of color or voting out a woman, as no man has been voted out yet. At Tribal Council, Jelly ultimately stays loyal to the Helicopter Alliance and Alexis is blindsided in a 3–1 vote.
+
+At Dina, Lewis makes an attempt to save himself by pretending his Irish wedding ring is a new style of advantage called the "blood ring" which will tie his fate in the game to a player of his choosing. He gives the ring to Sharonda, but Cristian recognizes it from a description Lewis had given about Irish wedding rings days prior, revealing the lie. Maggie arrives and has individual meetings with each Dina member, and quickly becomes worried about the strong alliance of the original four Savu members. Before she leaves, Maggie gives Kilby and Lewis an extra vote each: the one she was tasked with giving away, and the one she and Brady found at Toka. She requests that they vote for Linnea at Tribal Council. Kilby is conflicted due to his close relationship with Eric and knows that Lewis will be targeted first.
+
+At Tribal Council, Kilby tells the original Savu members about the advantage that Maggie gave him. However, he sides with Lewis and Maggie by using his extra vote and tying the vote 4–4 between Lewis and Linnea. Following the second tied vote, Probst informs the castaways that they must come to a unanimous decision or Lewis and Linnea will become safe and the other castaways will have to draw rocks, where the odd rock drawn would be eliminated instead. After Kilby once again refuses to vote out Lewis; Sharonda, Cristian, and Eric decide to change their votes to Linnea to avoid drawing rocks. This leads to Linnea becoming the sixth player voted out.
+| LineColor       = #04A9E5
+}}
+{{#invoke:Episode list|sublist|Survivor 51
+| EpisodeNumber   = 733
+| EpisodeNumber2  = 6
+| Title           = I Love Crying
+| OriginalAirDate = {{Start date|2026|10|28}}
+| Aux1            = Days 10–12
+| Aux2            = 0.87/11<ref name="51.06">{{cite web |url=https://www.thetvratingsguide.com/2026/10/wednesday-tv-ratings-102826-world.html|title=Wednesday TV Ratings 10/28/26: World Series Jumps for Final Game, Scrubs and Shark Tank Dip, Chicago Fire and Chicago PD Each Lose a Tenth (Updated with Cable)|website=The TV Ratings Guide|access-date=November 19, 2026}}</ref>
+| Viewers         = 4.67<ref name="51.06" />
+| ShortSummary    = At Dina, Eric is angered by Linnea's elimination and denounces Kilby. Cristian, meanwhile, realizes that original Savu members have been voted out at the past three Tribal Councils and plans to flip to Lewis and Kilby to take advantage of their wider allegiances. At Toka, Thien An continues to target Mike, whose behavior frustrates the other tribe members. Brady and Maggie disagree over how she used the extra vote they found. At Savu, Jelly, Devin, and Ori worry that they may have to turn against one another if they lose immunity.
+
+The tribes each find a note instructing them to select one member to attend a summit, where they must depart for an unknown task. Savu chooses Ori. At Dina, Cristian rigs the rock draw to ensure that he, Lewis, and Kilby are not selected, resulting in Sharonda being chosen. Toka chooses Kristin, despite Mike also expressing interest in attending the summit.
+
+*'''Summit''': Kristin, Ori, and Sharonda arrive at the summit, where they learn that they must choose one person to go to exile in exchange for a "tethered idol," which can only be used on the two players who are not selected. The other two players will return to their tribes with food. Kristin volunteers and is selected for exile. There, she learns that the tethered idol will transform into a regular idol if both Sharonda and Ori are eliminated.
+
+*'''Immunity Challenge''': Tribes must race to untangle themselves from ropes before using them to pull a sled loaded with sandbags toward them. They must then throw the sandbags one at a time to knock puzzle pieces off a platform before assembling the pieces to complete a puzzle. The first two tribes to finish win immunity.
+
+Toka and Dina finish the challenge almost simultaneously after Savu squanders its chances at the puzzle. Jelly refuses to consider voting out Devin, leaving Ori desperate. She reveals her idol to prevent them from considering flipping on her. Ori argues to Devin that he and Jelly are viewed as an inseparable pair and pose a significant threat. At Tribal Council, Ori plays his Shot in the Dark but is unsuccessful, and he is voted out unanimously.
+| LineColor       = #04A9E5
+}}
+{{#invoke:Episode list|sublist|Survivor 51
+| EpisodeNumber   = 734
+| EpisodeNumber2  = 7
+| Title           = The Girl at the Prom
+| OriginalAirDate = {{Start date|2026|11|04}}
+| Aux1            = Days 12–14
+| Aux2            = 0.85/12<ref name="51.07">{{cite web |url=https://www.thetvratingsguide.com/2026/11/wednesday-tv-ratings-11426-abbott.html|title=Wednesday TV Ratings 11/4/26: Abbott Elementary Jumps to Season High and Builds on Scrubs, Chicago Med and Chicago Fire Also Jump, Survivor Dips (Updated with Cable)|website=The TV Ratings Guide|access-date=November 19, 2026}}</ref>
+| Viewers         = 4.96<ref name="51.07" />
+| ShortSummary    = The remaining castaways learn that the three tribes are merging into one.
+
+*'''Reward Challenge''': Only ten players will earn a spot at the merge feast. To qualify, each castaway must swallow two live grubs; the first ten to finish are allowed to eat. Brady and Eric immediately volunteer, with Brady finishing first and later eating a fourth grub for good measure. Kristin and Cristian opt out early, while Kilby narrowly beats Sharonda for the final spot. As a result, Kristin, Cristian, and Sharonda are sent back to camp while the other ten enjoy the feast.
+
+During the feast, the five remaining Savu members realize they hold a numerical disadvantage over the eight Toka members. Back at camp, Kristin solidifies her bond with Sharonda by handing over her tethered idol, explaining that Sharonda now has complete control over when it is played. At the feast, Mike becomes a central figure, with multiple players identifying him as the consensus target. However, Kilby and Brady reaffirm their loyalty to one another and begin gathering numbers to protect themselves.
+
+*'''Immunity Challenge''': The castaways have to balance a whale statue on the end of a long pole while standing on a beam that gradually narrows beneath them. Sharonda and Thien An are the first to drop, followed by Eric and Cristian. In the final three, Kristin falls, leaving Mike and Lewis to battle for the necklace. Mike ultimately outlasts Lewis, winning immunity and guaranteeing his safety at the first merged Tribal Council.
+
+With Mike now immune, the original Toka group initially considers targeting Eric, while Mike and Jelly push to eliminate Brady. Tensions between Brady and Mike escalate after Brady accuses Mike of flipping the vote behind his back, leading to a confrontation.
+
+At a live Tribal Council, the target remains fluid until the votes are cast. Ultimately, Brady is voted out in a 9–4 vote over Eric, with the four votes against Eric coming from Brady, Lewis, Thien An, and Carter. Brady becomes the eighth person voted out of the season and the first member of the jury, leaving twelve castaways in the game.
+| LineColor       = #04A9E5
+}}
+{{#invoke:Episode list|sublist|Survivor 51
+| EpisodeNumber   = 735
+| EpisodeNumber2  = 8
+| Title           = Load the Ark, Two by Two
+| OriginalAirDate = {{Start date|2026|11|11}}
+| Aux1            = {{nowrap|Days 14–15}}
+| Aux2            = 0.84/NA<ref name="51.08">{{cite web |url=https://www.thetvratingsguide.com/2026/11/wednesday-tv-ratings-111126-floor.html|title=Wednesday TV Ratings 11/11/26: The Floor Surges as 99 to Beat Falters, Abbott Elementary Hits Another Season High, Survivor and The Amazing Race Slightly Down [+ Analysis]|website=The TV Ratings Guide|access-date=November 19, 2026}}</ref>
+| Viewers         = 4.80<ref name="51.08" />
+| ShortSummary    = Carter creates the "Salt Alliance" consisting of Kilby, Lewis, Cristian, Maggie, and Thien An to counteract their blindside. He shares his idol with Cristian to solidify their new connection. Mike continues to be the consensus target.
+
+The castaways must pair up for the immunity challenge; the chosen pairs are: Maggie & Mike, Carter & Cristian, Devin & Jelly, Kilby & Kristin, Eric & Thien An, and Lewis & Sharonda. Before the challenge, the castaways learn that Brady is no longer on the jury, as he left to follow up on his injured thumb. Thus, the first and second jury members will be determined that night.
+
+*'''Reward/Immunity Challenge''': The challenge is then split into three stages, with only a limited number of pairs moving on from each stage. The winners of the first stage gain an advantage in the following ones. In the first stage, the pairs must use their feet to balance a ball on the end of a beam, with the first two to drop being eliminated. In the second stage, the pairs must race back and forth through a teeter tunnel carrying bags of blocks and then slide those blocks along a shuffleboard into the target. As winners of the first challenge, Carter & Cristian had fewer bags. In the final stage, the pairs must race across balance beams to stack their retrieved blocks on a wobbly platform, with the first to complete winning immunity.
+
+Lewis & Sharonda win immunity and the reward, which they choose to share with Jelly and Kristin, to Eric's annoyance. They also choose to send Cristian on a journey.
+
+*'''Journey''': Cristian goes on a journey and discovers that he has lost his vote. To win it back, he must find the clue to the location of his vote, and possibly win an extra vote as well. Cristian cuts a rope releasing a trough full of buoys into the ocean, where he successfully deciphers letters written on them to reveal the message "Dig Under Treemail". Back at camp, Cristian retrieves both his vote and an extra vote from this location.
+
+Despite wanting to target either Mike or Eric, the Salt Alliance do not want to lose Maggie or Thien An. Carter attempts to gather the numbers against Devin & Jelly, as an obvious duo working against them. Meanwhile, Devin & Jelly want to target Carter & Cristian, which Lewis informs Carter of. Carter convinces Devin & Jelly that the target is Kristin. Thien An tells Sharonda the real target, which she then informs Devin & Jelly about, although Jelly is still unsure about whether to play her idol.
+
+At Tribal Council, the target is still uncertain despite the consensus vote being Devin & Jelly. Cristian gives Eric his extra vote as a sign of trust, as he intends to play his Shot in the Dark in case Devin or Jelly has an idol. Despite the extra vote only being valid for this Tribal Council, Eric does not use it. Both Kristin and Cristian play their Shots in the Dark; whilst Kristin is unsuccessful, Cristian's hits, granting him and Carter safety without playing their idol. Jelly plays her idol, negating eight votes, and Kilby & Kristin are sent home by one vote.
+| LineColor       = #04A9E5
+}}
+{{#invoke:Episode list|sublist|Survivor 51
+| EpisodeNumber   = 736
+| EpisodeNumber2  = 9
+| Title           = Wilder Than a Cat in a Bathtub
+| OriginalAirDate = {{Start date|2026|11|18}}
+| Aux1            = 
+| Aux2            = 0.79/NA<ref name="51.09">{{cite web |url=https://www.thetvratingsguide.com/2026/11/wednesday-tv-ratings-111826-cma-awards.html|title=Wednesday TV Ratings 11/18/26: CMA Awards Soar to Multi-Year High, Chicago Med, The Floor, and Survivor Tumble, The Amazing Race Steady|website=The TV Ratings Guide|access-date=November 22, 2026}}</ref>
+| Viewers         = 4.51<ref name="51.09" />
+| ShortSummary    = Following the previous Tribal Council, Jelly and Devin celebrate surviving the vote after Jelly played her idol to nullify eight votes against them. Cristian states that his successful Shot in the Dark was the biggest move of the season, though his ally Carter is unaware that Cristian has already revealed the existence of Carter's idol to Sharonda. Eric returns Cristian's expired extra vote, which Cristian keeps as a potential bluff.
+
+With Jelly's idol now out of the game, the castaways embark on a tribe-wide hunt for a new hidden immunity idol. Maggie pushes her allies to search at dawn, but no one locates the idol. Devin, however, uses the parchment and wrapping from Jelly's old idol to plant a fake idol in the jungle, hoping someone will find it and mistakenly believe they are safe. Devin later attempts to guide Maggie toward the decoy, but she fails to notice it, forcing Devin to retrieve it himself to maintain the illusion.
+
+*'''Reward Challenge''': The tribe is divided into two teams of five for a reward challenge. The purple team consists of Mike, Devin, Eric, Lewis, and Thien An, while the yellow team consists of Sharonda, Carter, Jelly, Maggie, and Cristian. The challenge requires players to clear a heavy rope, push a sled, unlock sandbags, and launch them via slingshot at three targets. The teams remain neck-and-neck until the slingshot stage, where Lewis outperforms Carter to secure victory for the purple team. The winners enjoy a Fijian helicopter ride to a private beach with a fried chicken feast.
+
+*'''Immunity Challenge''': The castaways hold themselves up on a wooden slide above water for as long as possible. Carter and Lewis outlast the rest of the field, enduring over thirty minutes before Lewis finally loses his grip, granting Carter the immunity necklace.
+
+Following the challenge, Cristian suggests to Sharonda that they target Lewis, viewing him as a physical and social threat. Jelly agrees and begins pitching Lewis's name to Eric, who positions himself as a swing vote between the two sides. Meanwhile, Jelly also floats Maggie as an alternative target, recognizing her strategic threat level, and both Devin and Mike are receptive to the idea. Thien An, still loyal to Lewis, locks her target onto Jelly in retaliation for her idol play.
+
+At Tribal Council, Jeff Probst reveals that the million-dollar coin flip will determine the outcome of the vote. One player must volunteer to flip a coin; if they call it correctly, they become immune from the vote and the season's grand prize is increased to two million dollars; if they call it incorrectly, they are eliminated and the prize remains at one million dollars, with the potential prize pot for ''Survivor 52'' increased to three million dollars. Multiple players initially express willingness to flip, but ultimately Devin and Lewis are the final candidates. Lewis, knowing he is the likely target, decides to take his fate into his own hands. The coin features fire on one side and water on the other. Lewis calls fire, but the coin lands on water, and Lewis is eliminated by the coin flip, becoming the third member of the jury.
+| LineColor       = #04A9E5
+}}
+{{#invoke:Episode list|sublist|Survivor 51
+| EpisodeNumber   = 737
+| EpisodeNumber2  = 10
+| Title           = Sorting Hogs
+| OriginalAirDate = {{Start date|2026|11|25}}
+| Aux1            = 
+| Aux2            = 
+| Viewers         = 
+| ShortSummary    = 
+| LineColor       = #04A9E5
+}}
+{{#invoke:Episode list|sublist|Survivor 51
+| EpisodeNumber   = 738
+| EpisodeNumber2  = 11
+| Title           = My Fangs Feel A Little Sharp Today
+| OriginalAirDate = {{Start date|2026|12|02}}
+| Aux1            = 
+| Aux2            = 
+| Viewers         = 
+| ShortSummary    = 
+| LineColor       = #04A9E5
+}}
+{{#invoke:Episode list|sublist|Survivor 51
+| EpisodeNumber   = 739
+| EpisodeNumber2  = 12
+| Title           = My Time Is Up
+| OriginalAirDate = {{Start date|2026|12|09}}
+| Aux1            = 
+| Aux2            = 
+| Viewers         = 
+| ShortSummary    = 
+| LineColor       = #04A9E5
+}}
+{{void|#invoke:Episode list|sublist|Survivor 51
+| EpisodeNumber   = 740
+| EpisodeNumber2  = 13
+| Title           = Episode 13
+| OriginalAirDate = {{Start date|2026|12|16}}
+| Aux1            = 
+| Aux2            = 
+| Viewers         = 
+| ShortSummary    = 
+| LineColor       = #04A9E5
+}}
+{{End|Episode table|html=y}}</onlyinclude>
+
+==Voting history==
+{| class="wikitable unsortable" style="text-align:center;"
+|+''Survivor 51'' voting history
+!
+! colspan="3" |Original tribes
+! {{nowrap|Post-mutiny}}<br/>tribes
+! colspan="8" |Switched tribes
+! colspan="9" |Merged tribe
+|-
+! scope="row" | Episode
+! [[#ep728|1]]
+! [[#ep729|2]]
+! colspan="2"|[[#ep730|3]]
+! [[#ep731|4]]
+! colspan="6" | [[#ep732|5]]
+! [[#ep733|6]]
+! [[#ep734|7]]
+! [[#ep735|8]]
+! [[#ep736|9]]
+! colspan="2"|[[#ep737|10]]
+! [[#ep738|11]]
+! [[#ep739|12]]
+! colspan="2"|13
+|-
+! scope="row" | Day
+| 3
+| 5
+| 6
+| 7
+| 9
+| colspan="6" | 10
+| 12
+| 14
+| 15{{efn|On Day 15, castaways were paired up and would win the challenge as a pair. In addition, one of those same pairings would be voted out together, although votes would be cast on an individual basis.}}
+| 17
+| 18
+| 19
+|
+|
+|
+|
+|-
+! scope="row" | Tribe
+| {{stribe|toka}}
+| {{stribe|savu}}
+| {{stribe|savu}}
+| {{stribe|toka}}
+| {{stribe|savu}}
+| {{stribe|savu}}
+| colspan="5"{{stribe|dina}}
+| {{stribe|savu}}
+| {{stribe|tovuto}}
+| {{stribe|tovuto}}
+| {{stribe|tovuto}}
+| {{stribe|tovuto}}
+| {{stribe|tovuto}}
+|
+|
+|
+|
+|-
+! scope="row" | Eliminated
+| Aaliyah
+| Ana
+| Rob
+| Patt
+| Jenna
+| Alexis
+| colspan="2" {{stribe|none|Tie}}{{efn|name=Tie|The vote resulted in a tie. Per the rules, a second vote was held. As one of the castaways involved in the tie had used an advantage, all castaways were eligible to vote for those players who tied.}}
+| colspan="2" {{stribe|none|Tie}}{{efn|name=Tie2|After two rounds of voting, Tribal Council remained tied. Per the rules, the non-tied castaways must come to a consensus as to whom to eliminate between the tied castaways, or else the tied castaways would then become immune and one of the remaining players would be eliminated by random draw.}}
+| Linnea
+| Ori
+| Brady
+| {{nowrap|Kilby & Kristin}}
+| Lewis
+| Maggie
+| Carter
+|
+|
+|
+|
+|-
+! scope="row" | Votes
+| 6–2
+| 6–4
+| ''Quit''{{efn|No vote; Rob chose to quit the game.}}
+| 6–5
+| 4–1
+| 3–1
+| colspan="2"|4–4
+| colspan="2"|4–4
+| ''Consensus''{{efn|name=Deadlock|Due to a deadlocked tie, the non-tied castaways had to come to a unanimous decision to vote out either Lewis or Linnea, or else Lewis and Linnea would become immune and one of the remaining castaways would be eliminated by random draw. They decided to eliminate Linnea.}}
+| 2–0
+| 9–4
+| 1–0–0{{efn|Jelly played a hidden immunity idol on herself; therefore, eight votes against her and Devin were not counted.}}{{efn|Cristian successfully played the Shot in the Dark; therefore one vote against him and Carter was not counted.}}
+| {{stribe|none|''None''}}{{efn|name=Coin Flip|Lewis volunteered to participate in the "Million Dollar Coin Flip" at Tribal Council; he lost and was automatically eliminated from the game.}}
+| 7–1–1
+|
+|
+|
+|
+|
+|- style="border-top:5px solid; height:0px"
+! scope="col"| Voter
+! colspan="14" |Vote
+! Challenge
+! colspan="5" |Vote
+! Challenge
+|-
+! scope="row" | Cristian
+| 
+| Ana
+| 
+|
+|
+| 
+| colspan="2"| Lewis
+| colspan="2"| Lewis
+| ''Linnea''
+|
+| Brady
+| {{stribe|none}}{{efn|name=Shot}}
+| {{stribe|none}}
+| Maggie
+|
+|
+|
+|
+|
+|-
+! scope="row" | Devin
+| Jenna
+| 
+| 
+| Kilby
+| Jenna
+| Alexis
+| colspan="2"|
+| colspan="2"|
+|
+| Ori
+| Brady
+| {{nowrap|Kilby & Kristin}}
+| {{stribe|none}}
+| Maggie
+|
+|
+|
+|
+|
+|-
+! scope="row" | Eric
+| 
+| Ana
+| 
+|
+|
+| 
+| colspan="2"| Lewis
+| colspan="2"| Lewis
+| ''Linnea''
+|
+| Brady
+| {{nowrap|<s>Devin & Jelly</s>}}
+| {{stribe|none}}
+| Maggie
+|
+|
+|
+|
+|
+|-
+! scope="row" | Jelly
+| Jenna
+| 
+| 
+| Kilby
+| Jenna
+| Alexis
+| colspan="2"|
+| colspan="2"|
+|
+| Ori 
+| Brady
+| {{nowrap|<s>Carter & Cristian</s>}}
+| {{stribe|none}}
+| Maggie
+|
+|
+|
+|
+|
+|-
+! scope="row" | Mike
+| Aaliyah
+| 
+| 
+| Kilby
+|
+| 
+| colspan="2"|
+| colspan="2"|
+|
+| 
+| Brady
+| {{nowrap|<s>Devin & Jelly</s>}}
+| {{stribe|none}}
+| Maggie
+|
+|
+|
+|
+|
+|-
+! scope="row" | Sharonda
+|
+| Ana
+|
+| 
+|
+|
+| colspan="2"| Lewis
+| colspan="2"| Lewis
+| ''Linnea''
+|
+| Brady
+| {{nowrap|<s>Devin & Jelly</s>}}
+| {{stribe|none}}
+| Maggie
+|
+|
+|
+|
+|
+|-
+! scope="row" | Thien An
+| Aaliyah
+|
+|
+| Patt
+|
+| 
+| colspan="2"|
+| colspan="2"|
+|
+|
+| Eric
+| {{nowrap|<s>Devin & Jelly</s>}}
+| {{stribe|none}}
+| Devin
+|
+|
+|
+|
+|
+|-
+! scope="row" | Carter
+| 
+| Eric
+| 
+| Patt
+|
+| 
+| colspan="2"|
+| colspan="2"|
+|
+|
+| Eric
+| {{nowrap|<s>Devin & Jelly</s>}}
+| {{stribe|none}}
+| Maggie
+|
+| colspan="4" style="background:darkgray" |
+|-
+! scope="row" | Maggie
+| Aaliyah
+| 
+| 
+| Patt
+|
+| 
+| colspan="2"|
+| colspan="2"|
+|
+|
+| Brady
+| {{nowrap|<s>Devin & Jelly</s>}}
+| {{stribe|none}}
+| Jelly
+| colspan="5" style="background:darkgray" |
+|-
+! scope="row" | Lewis
+| {{stribe|none|''Exiled''}}{{efn|Lewis volunteered to go on a solo journey. As a result, he was sent to Exile Island and later joined the tribe that lost the subsequent Immunity Challenge: Toka.}}
+| 
+| 
+| Patt
+|
+| 
+| Linnea
+| Linnea{{efn|name=extra1}}
+| Linnea
+| Linnea{{efn|name=extra2}}
+| {{stribe|none}}{{efn|name=Deadlock}}
+|
+| Eric
+| {{nowrap|<s>Devin & Jelly</s>}}
+| {{stribe|none|''Eliminated''}}{{efn|name=Coin Flip}}
+| colspan="6" style="background:darkgray" |
+|-
+! scope="row" | Kilby
+| Aaliyah
+| 
+| 
+| Patt
+|
+| 
+| Linnea
+| Linnea{{efn|name=extra1|This player played an extra vote advantage and was able to cast two ballots during a single vote.}}
+| Linnea
+| Linnea{{efn|name=extra2|The extra vote advantage carried over into the revote, allowing this player to cast two ballots once more.}}
+| ''Linnea''
+|
+| Brady
+| {{nowrap|<s>Devin & Jelly</s>}}
+| colspan="7" style="background:darkgray" |
+|-
+! scope="row" | Kristin
+| 
+| Ana
+|
+|
+|
+| 
+| colspan="2"|
+| colspan="2"|
+|
+|
+| Brady
+| {{stribe|none}}{{efn|name=Shot}}
+| colspan="7" style="background:darkgray" |
+|-
+! scope="row" | Brady
+| Aaliyah
+|
+| 
+| Kilby
+|
+| 
+| colspan="2"|
+| colspan="2"|
+|
+|
+| Eric
+| colspan="8" style="background:darkgray" |
+|-
+! scope="row" | Ori
+| 
+| Eric
+|
+|
+| Jenna
+| Alexis
+| colspan="2"|
+| colspan="2"|
+|
+| {{stribe|none}}{{efn|name=Shot}}
+| colspan="9" style="background:darkgray" |
+|-
+! scope="row" | Linnea
+| 
+| Ana
+|
+| 
+|
+|
+| colspan="2"| Lewis
+| colspan="2"| Lewis
+| {{stribe|none}}{{efn|name=Deadlock}}
+| colspan="10" style="background:darkgray" |
+|-
+! scope="row" | Alexis
+| 
+| Ana
+| 
+|
+| Jenna
+| Devin
+| colspan="15" style="background:darkgray" |
+|-
+! scope="row" | Jenna
+| {{stribe|none}}{{efn|name=Shot}}
+| 
+| 
+| Patt
+| Alexis
+| colspan="16" style="background:darkgray" |
+|-
+! scope="row" | Patt
+| Aaliyah
+|
+|
+| Kilby
+| colspan="17" style="background:darkgray" |
+|-
+! scope="row" | Rob
+|
+| Eric
+| {{stribe|none|''Quit''}}
+| colspan="18" style="background:darkgray" |
+|-
+! scope="row" | Ana
+|
+| Eric
+| colspan="19" style="background:darkgray" |
+|-
+! scope="row" | Aaliyah
+| {{stribe|none}}{{efn|name=Shot|This player played the Shot in the Dark, and as a result, had to sacrifice that night's vote.}}
+| colspan="20" style="background:darkgray" |
+|}
+
+{|class="wikitable nowrap" style="text-align:center; font-size:100%"
+! colspan="4" | Jury vote
+|-
+! Episode 
+! colspan="3" | 13
+|-
+! Day
+| colspan="3" | 26
+|-
+! Finalist
+| Finalist #1
+| Finalist #2
+| Finalist #3
+|-
+! Votes
+| colspan="3" |TBA
+|- style="border-top:5px solid; height:0px"
+! Juror
+! colspan="3" | Vote
+|-
+! Juror #9
+|
+|
+|
+|-
+! Juror #8
+|
+|
+|
+|-
+! Juror #7
+|
+|
+|
+|-
+! Juror #6
+|
+|
+|
+|-
+! Juror #5
+|
+| 
+|
+|-
+! Maggie
+|
+|
+|
+|-
+! Lewis
+|
+|
+|
+|-
+! Kilby
+|
+|
+|
+|-
+! Kristin
+|
+|
+|
+|-
+! Brady
+|colspan="3" {{stribe|none|''None''}}{{efn|name=Brady|On Day 15, following his elimination, Brady decided not to join the jury, opting instead to attend to an injury he received earlier in the game.}}
+|}
+;Notes
+{{notelist}}
+
+==Production==
+Ahead of the season 50 premiere, CBS renewed ''Survivor'' for its 51st season on January 22, 2026.<ref>{{Cite web |last=White |first=Peter |date=2026-01-22 |title='Survivor' & 'The Amazing Race' Renewed At CBS |url=https://deadline.com/2026/01/survivor-the-amazing-race-renewed-cbs-1236693430/ |access-date=2026-03-21 |website=Deadline |language=en-US}}</ref> A trailer was played at the ''[[Survivor 50: In the Hands of the Fans]]'' reunion, revealing that there will be two starting tribes, a first since ''[[Survivor: Winners at War|Winners at War]]''.<ref>{{Cite AV media |url=https://www.youtube.com/watch?v=oSUzmg4zoLk |title=Survivor 51 {{!}} Sneak Peek |date=2026-05-20 |last=SurvivorOnCBS |access-date=2026-05-23 |via=YouTube}}</ref> 
+
+The Maritime Safety Authority of Fiji issued a marine exclusion zone around the islands used by the series for filming on April 15, 2026.<ref>{{Cite web |date=April 14, 2026 |title=MSAF declares marine exclusion zone in Mamanuca for 'Survivor' filming |url=https://www.fijitimes.com.fj/msaf-declares-marine-exclusion-zone-in-mamanuca-for-survivor-filming/ |access-date=October 12, 2026 |website=[[The Fiji Times]]}}</ref> Eleven days prior, a cruise ship ran aground on a reef off of [[Monuriki]], one of islands the show uses.<ref>{{Cite web |date=April 14, 2026 |title=Cruise Ship Hits Reef Near Survivor Island Days Before Start of Season 51 |url=https://www.eonline.com/news/1430889/survivor-season-51-cruise-ship-hits-fiji-island-where-cbs-show-films |access-date=October 12, 2026 |website=[[E! News]]}}</ref>
+
+Host [[Jeff Probst]] declared ''Survivor 51'' to be the beginning of "the open era", meaning that "anything that's ever happened on ''Survivor''" in past seasons, including twists and advantages, "can happen again — at any time, in any order, without warning."<ref>{{Cite web |last=Boyle |first=Kelli |date=2026-08-26 |title='Survivor 51' Cast: Meet the 21 'Open Era' Castaways |url=https://www.tvinsider.com/gallery/survivor-51-cast-open-era/ |access-date=2026-08-31 |website=TV Insider |language=en-US}}</ref><ref name=":0">{{Cite web |last=Terrones |first=Terry |date=2026-08-26 |title='Survivor 51': Meet the 21 Castaways on Game-Changing New Season |url=https://www.hollywoodreporter.com/tv/tv-features/survivor-51-new-season-cast-1236681438/ |access-date=2026-08-31 |website=The Hollywood Reporter |language=en-US}}</ref><ref>{{Cite web |date=2026-09-09 |title=Survivor Season 51 Trailer: Jeff Probst Teases a New Era with 'Every Twist' in Play (Exclusive) |url=https://people.com/survivor-season-51-trailer-jeff-probst-new-era-12111574 |access-date=2026-09-12 |website=People}}</ref>
+
+== References ==
+{{Reflist|refs=
+<ref name="The Futon Critic">{{cite web|url=http://www.thefutoncritic.com/showatch/survivor/listings/|title=''Survivor'' Episode Listings|website=[[The Futon Critic]]}}</ref>
+
+<ref name="Zap2it Season 51">{{cite web|url=https://tvlistings.gracenote.com/overview-affiliates.html?programSeriesId=SH00367078&tabName=guide&season=51|title=''Survivor'' Season 51 Episode Guide|website=[[Zap2it]]}}</ref>
+}}
+
+==External links==
+*{{Official website|https://www.cbs.com/shows/survivor}}
+
+{{Survivor (American TV series)}}
+
+[[Category:Survivor (American TV series) seasons|51]]
+[[Category:2026 American television seasons]]
+[[Category:2026 in Fiji]]
+[[Category:Television shows shot in Fiji]]
+[[Category:Television shows set in Fiji]]

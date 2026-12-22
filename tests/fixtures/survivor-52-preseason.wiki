@@ -1,0 +1,44 @@
+{{Short description|Upcoming season of American television series Survivor}}
+{{Infobox television season
+| season_name          = Survivor 52
+| season_number        = 52
+| show_name            = [[Survivor (American TV series)|Survivor]]
+| presented_by         = [[Jeff Probst]]
+| location             = [[Mamanuca Islands]], [[Fiji]]
+| country              = United States
+| network              = [[CBS]]
+| first_aired          = {{Start date|2027|2|24}}
+| film_start           = May 30, 2026
+| film_end             = June 24, 2026
+| prev_season          = ''[[Survivor 51]]''
+| episode_list         = List of Survivor (American TV series) episodes
+}}
+
+'''''Survivor 52''''' is the upcoming 52nd season of the American reality competition television series ''[[Survivor (American TV series)|Survivor]]''. Hosted by [[Jeff Probst]], the season is scheduled to premiere on [[CBS]] on February 24, 2027, with weekly two-hour episodes. It will also be available on [[Paramount+]].<ref name="paramount">{{cite web |last=Ng |first=Philiana |title=Survivor Season 52: Everything You Need To Know |url=https://www.paramountplus.com/sneak-peak/survivor-season-52-everything-you-need-to-know/ |website=Paramount+ |date=November 25, 2026 |access-date=December 16, 2026}}</ref>
+
+== Production ==
+The season was filmed in the [[Mamanuca Islands]] in [[Fiji]] during the summer of 2026, specifically between May 30 and June 24, 2026.<ref>{{Cite web |last=aydinzz.bsky.social |date=2026-12-17 |title=Hello. Survivor 52 was filmed between May 30 and June 24. I have multiple witnessses: including this one who claims it was Survivor 51 but… |url=https://bsky.app/profile/aydinzz.bsky.social/post/3n4tmxrvwt22a |access-date=2026-12-17 |website=Bluesky}}</ref>It follows a 26-day competition format.<ref name="parade">{{cite web |title=Survivor 52: Release Date, Twist for New Era |url=https://parade.com/tv/survivor-season-52-2026 |website=Parade |access-date=December 16, 2026}}</ref>
+
+The season continues the flexible game structure introduced in ''[[Survivor 51]]'', with a regular two-hour broadcast time slot.<ref name="paramount"/><ref name="parade"/>
+
+== Format ==
+Contestants compete in challenges for rewards and immunity and eliminate fellow players through votes at Tribal Council. The base prize is $1 million.<ref name="paramount"/>
+
+=== Million-dollar coin flip ===
+An additional $2 million is potentially available through a coin-flip twist, which could increase the winner's total prize to $3 million.<ref name="paramount"/>
+
+<!-- Add the contestant list, tribe assignments, and voting history after reliable sources confirm the information. -->
+
+== References ==
+{{Reflist}}
+
+== External links ==
+* {{Official website|https://www.cbs.com/shows/survivor/}}
+
+{{Survivor (American TV series)}}
+[[Category:Survivor (American TV series) seasons|52]]
+[[Category:2027 American television seasons]]
+[[Category:2026 in Fiji]]
+[[Category:Television shows shot in Fiji]]
+[[Category:Television shows set in Fiji]]
+[[Category:Upcoming television seasons]]
