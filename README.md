@@ -83,6 +83,8 @@ To force a sync now: **Actions → Sync statuses & deploy → Run workflow**, an
    preview and check the standings, picks and photos before replacing anything.
 2. Replace `data/castaways.json` with the new cast. Set `"season": 52`, `title`, `location`,
    `premiere`, `"source": "https://en.wikipedia.org/wiki/Survivor_52"` and `"episodesAired": 0`.
+   List the new tribes in `tribes` by ID, with `name`, `color` and `meaning` for each.
+   Set every castaway's `tribe` and `originalTribe` to their starting tribe's ID.
    Give every castaway `"status": "active"` and put their photos in `images/castaways/`.
 3. Once step 1 passes, remove the Season 51 photos from `images/castaways/`. Keep any
    filenames Season 52 reuses. The archive has its own copies.
