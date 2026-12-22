@@ -39,6 +39,7 @@
   --fs-label: 0.72rem;                       /* uppercase labels */
   --fs-nav: 0.82rem;
   --fs-stat: clamp(2.1rem, 5vw, 3.1rem);     /* big stat numerals */
+  --fs-stat-words: clamp(1.85rem, 3vw, 2.15rem);   /* names and dates among them */
   --track-label: 0.14em;                     /* letter-spacing for labels and nav */
 
   /* Shape + spacing */
@@ -279,6 +280,10 @@ h4 {
   border-radius: var(--radius);
   padding: 14px 16px;
   backdrop-filter: blur(4px);
+  /* One line or two, the labels stay level across the row */
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
 }
 
 .stat__value {
@@ -288,6 +293,11 @@ h4 {
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.01em;
   line-height: 1;
+}
+
+.stat__words {
+  display: block;
+  font-size: var(--fs-stat-words);
 }
 
 .stat__of {
@@ -1183,8 +1193,7 @@ button.boot__btn { cursor: pointer; }
 
 /* ---------- Loading / error ---------- */
 .notice {
-  margin: 24px auto;
-  max-width: var(--max-width);
+  margin: 24px 0;
   padding: 14px 18px;
   border-radius: var(--radius);
   background: var(--status-out-bg);

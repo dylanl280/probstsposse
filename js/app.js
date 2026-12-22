@@ -7,6 +7,11 @@
   const REFRESH_MS = 5 * 60 * 1000;
   // While the episode-night watcher is running, new statuses can land at any minute
   const LIVE_REFRESH_MS = 60 * 1000;
+  // After a failed load, try again soon
+  const RETRY_MS = 30 * 1000;
+  // Give up on a request that never answers, so the next try can start
+  const DATA_TIMEOUT_MS = 20 * 1000;
+  const API_TIMEOUT_MS = 8 * 1000;
   // GitHub allows 60 anonymous API calls an hour per network, shared by everyone on it
   const SYNC_POLL_MS = 5 * 60 * 1000;
   // An ordinary check takes a minute or two; a sync run older than this is the watcher
@@ -21,6 +26,7 @@
     quit: { label: "Quit", tone: "warn", out: true },
     finalist: { label: "Final three", tone: "gold", out: false },
     winner: { label: "Sole Survivor", tone: "gold", out: false },
+    unknown: { label: "Pick not found", tone: "warn", out: false },   // see unknownPick
   };
 
   const TRIBE_COLORS = {
@@ -30,7 +36,7 @@
     blue: { color: "var(--tovuto-blue)", ink: "#fff" },
   };
 
-  let state = { cast: null, draft: null, rows: null, castFilter: "all", lastUpdated: undefined, live: false };
+  let state = { cast: null, draft: null, rows: null, castFilter: "all", loaded: "", lastChecked: null, live: false, notice: "" };
 
   // js/fx.js is optional polish: if it failed to load, everything still renders
   const FX = window.PosseFX || null;
@@ -91,6 +97,23 @@
 
   function pickedBy(castawayId) {
     return state.draft.players.filter((p) => p.finalThree.includes(castawayId));
+  }
+
+  const NO_PHOTO = "data:image/svg+xml," + encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#3a4640"/>`
+    + `<text x="50" y="69" font-family="sans-serif" font-size="54" text-anchor="middle" fill="#d8c6a0">?</text></svg>`);
+
+  /** Stands in for a pick that isn't in the cast, so a typo in draft.json can't stop the page drawing. */
+  function unknownPick(id) {
+    return { id, name: id, shortName: id || "No pick", photo: NO_PHOTO, status: "unknown" };
+  }
+
+  /** A sentence for each pick in draft.json that doesn't match a castaway. */
+  function pickProblems() {
+    const ids = new Set(state.cast.castaways.map((c) => c.id));
+    return state.draft.players.flatMap((p) =>
+      [...new Set([p.winner, ...p.finalThree])].filter((id) => !ids.has(id)).map((id) =>
+        `${p.name}'s pick “${id ?? ""}” isn't in the cast, so the standings may be wrong. Check the spelling in data/draft.json.`));
   }
 
   function statusPill(c) {
@@ -167,8 +190,13 @@
     </svg>`;
   }
 
+  /** The finalists aren't "still in" once the season has been decided. */
+  function picksLeft(alive) {
+    return `${alive} of 3 picks ${seasonOver() ? "made the final three" : "still in"}`;
+  }
+
   function torches(alive) {
-    let html = `<span class="torches" role="img" aria-label="${alive} of 3 picks still in">`;
+    let html = `<span class="torches" role="img" aria-label="${picksLeft(alive)}">`;
     for (let i = 0; i < 3; i++) html += torchSvg(i < alive, i);
     return html + `<span class="torches__label" aria-hidden="true">${alive}/3</span></span>`;
   }
@@ -234,8 +262,6 @@
     const cast = state.cast.castaways;
     const remaining = cast.filter((c) => !statusOf(c).out).length;
     const activeTribes = new Set(cast.filter((c) => !statusOf(c).out).map((c) => c.tribe)).size;
-    // Fall back to the last data change if GitHub's API is unreachable
-    const checked = state.lastChecked || state.cast.lastUpdated;
     // Screen readers get the real number; only the visible copy counts up
     const count = (n) => `<span class="visually-hidden">${n}</span><span data-count="${n}" aria-hidden="true">${n}</span>`;
     const sole = cast.find((c) => c.status === "winner");
@@ -244,25 +270,41 @@
       [count(state.cast.episodesAired), "Episodes aired"],
       // Once the season is decided, the headline is who won it and who won the draft
       ...(sole ? [
-        [esc(sole.shortName), "Sole Survivor"],
-        [champion ? esc(champion.player.name) : "Tied", "Draft champion"],
+        [statWords(sole.shortName), "Sole Survivor"],
+        [statWords(champion ? champion.player.name : "Tied"), "Draft champion"],
       ] : [
         [`${count(remaining)}<small class="stat__of"> / ${cast.length}</small>`, "Castaways left"],
         [count(activeTribes), activeTribes === 1 ? "Tribe (merged)" : "Tribes"],
       ]),
-      state.live
-        ? [`<span class="live-dot"></span>Live`, "Checking every 5 min"]
-        : [esc(formatTime(checked)), "Last checked"],
+      syncStat(),
     ];
     const box = $("hero-stats");
     box.classList.toggle("is-entering", Boolean(animate));
-    box.innerHTML = stats.map(([v, l], i) =>
-      `<div class="stat" style="--i:${i}"><div class="stat__value">${v}</div><div class="stat__label">${l}</div></div>`).join("");
+    box.innerHTML = stats.map((stat, i) => `<div class="stat" style="--i:${i}">${statText(stat)}</div>`).join("");
     if (animate && FX) {
       box.querySelectorAll("[data-count]").forEach((el, i) => FX.countUp(el, 300 + i * 80));
     }
     $("footer-updated").innerHTML = `Statuses sync automatically from <a href="https://en.wikipedia.org/wiki/Survivor_51" rel="noopener">Wikipedia</a>`
       + (state.cast.lastUpdated ? ` · last change ${esc(formatTime(state.cast.lastUpdated))}` : "") + ".";
+  }
+
+  /** Names and dates are set smaller than the numbers, so they fit their box. */
+  function statWords(text) {
+    return `<span class="stat__words">${esc(text)}</span>`;
+  }
+
+  function statText([value, label]) {
+    return `<div class="stat__value">${value}</div><div class="stat__label">${label}</div>`;
+  }
+
+  /** The last headline number: what the Wikipedia sync is up to. */
+  function syncStat() {
+    if (!seasonOver()) {
+      if (state.live) return [`<span class="live-dot"></span>Live`, "Checking every 5 min"];
+      if (state.lastChecked) return [statWords(formatTime(state.lastChecked)), "Last checked"];
+    }
+    // Nothing left to check for, or GitHub hasn't said when the last check was
+    return [statWords(formatTime(state.cast.lastUpdated)), "Last update"];
   }
 
   function formatTime(iso) {
@@ -283,7 +325,7 @@
     const outcomeCol = over ? "" : "col-hide-sm";
 
     const body = rows.map((r, i) => {
-      const w = r.winnerPick;
+      const w = r.winnerPick || unknownPick(r.player.winner);
       const wOut = statusOf(w).out;
       // The word "Champion" is for wide screens and screen readers; phones show the trophy
       const rank = r.champion && over
@@ -293,7 +335,7 @@
         ? `<span class="status status--${r.champion ? "gold" : "active"}">${r.points} pt${r.points === 1 ? "" : "s"}</span>`
         : wOut
           ? `<span class="status status--out">Playing for 2nd</span>`
-          : `<span class="status status--active">Winner pick alive</span>`;
+          : r.winnerPick ? `<span class="status status--active">Winner pick alive</span>` : statusPill(w);
       return `
         <tr${r.champion && over ? ` class="is-champion"` : ""} data-key="${esc(slug(r.player.name))}" style="--d:${i * 60}ms">
           <td class="rank rank--${r.rank}">${rank}</td>
@@ -315,7 +357,7 @@
           <th scope="col">Rank</th>
           <th scope="col">Player</th>
           <th scope="col">Winner pick</th>
-          <th scope="col" class="${aliveCol}">Picks alive</th>
+          <th scope="col" class="${aliveCol}">${over ? "Final three" : "Picks alive"}</th>
           <th scope="col" class="${outcomeCol}">${over ? "Points" : "Status"}</th>
         </tr></thead>
         <tbody>${body}</tbody>
@@ -325,7 +367,7 @@
   function renderDraft(rows) {
     const over = seasonOver();
     $("draft-grid").innerHTML = rows.map((r) => {
-      const w = r.winnerPick;
+      const w = r.winnerPick || unknownPick(r.player.winner);
       const wOut = statusOf(w).out;
       const others = r.picks.filter((c) => c.id !== w.id);
       const f3 = [w, ...others].map((c) => castawayBlock(c, {
@@ -353,8 +395,8 @@
                   <div class="winner-pick__name">${esc(w.shortName)}</div>
                   ${statusPill(w)}
                   ${spokenLine(w)}
-                  ${tribeTag(w.tribe)}
-                  <div class="castaway__meta">${esc(w.occupation)} · ${esc(w.hometown)}</div>
+                  ${w.tribe ? tribeTag(w.tribe) : ""}
+                  <div class="castaway__meta">${[w.occupation, w.hometown].filter(Boolean).map(esc).join(" · ")}</div>
                   ${wOut ? `<div class="castaway__meta">${esc(finishText(w))}${outDetail(w) ? " · " + esc(outDetail(w)) : ""}</div>` : ""}
                 </div>
               </div>
@@ -365,7 +407,7 @@
             </div>
           </div>
           <div class="player-card__foot">
-            <span>${r.alive} of 3 picks still in</span>
+            <span>${picksLeft(r.alive)}</span>
             <span>${over ? `<strong>${r.points}</strong> pt${r.points === 1 ? "" : "s"}` : torches(r.alive)}</span>
           </div>
         </article>`;
@@ -387,7 +429,7 @@
         <article class="card tribe${colorClass}${reveal}" style="${tribe.color ? "" : tribeStyle(tribeId)}">
           <div class="tribe__head">
             <h3 class="tribe__title">${esc(tribeName(tribeId))}</h3>
-            <div class="tribe__meta">${active.length} remaining${gone.length ? ` · ${gone.length} out` : ""}${tribe.meaning ? ` · ${esc(tribe.meaning)}` : ""}</div>
+            <div class="tribe__meta">${active.length} ${seasonOver() ? "in the final three" : "remaining"}${gone.length ? ` · ${gone.length} out` : ""}${tribe.meaning ? ` · ${esc(tribe.meaning)}` : ""}</div>
           </div>
           <div class="tribe__body">
             ${[...active, ...gone].map((c) => castawayBlock(c)).join("")}
@@ -421,8 +463,10 @@
   }
 
   function renderCastFilters() {
-    const tribes = [...new Set(state.cast.castaways.map((c) => c.originalTribe))];
-    const filters = [["all", "All"], ["in", "Still in"], ["out", "Out"],
+    const cast = state.cast.castaways;
+    // Starting tribes first, then any formed by a swap or merge
+    const tribes = [...new Set([...cast.map((c) => c.originalTribe), ...cast.map((c) => c.tribe)])];
+    const filters = [["all", "All"], ["in", seasonOver() ? "Final three" : "Still in"], ["out", "Out"],
       ...tribes.map((t) => [`tribe:${t}`, tribeName(t)])];
     $("cast-filters").innerHTML = filters.map(([key, label]) =>
       `<button class="chip" type="button" data-filter="${esc(key)}" aria-pressed="${state.castFilter === key}">${esc(label)}</button>`).join("");
@@ -476,24 +520,33 @@
       .sort((a, b) => a.bootOrder - b.bootOrder);
   }
 
-  let seenBoot = null;   // copy in memory, for browsers where storage is unavailable
+  let seenBoots = null;   // copy in memory, for browsers where storage is unavailable
 
-  /** Castaways eliminated since this visitor last looked, oldest first. Records the
-      latest one as seen straight away, so a ceremony never plays twice. A first
-      visit returns none: the back catalogue is not replayed. */
+  /** Ids of the exits this visitor has already been shown, or null on a first visit. */
+  function savedBoots(key, out) {
+    try {
+      const saved = JSON.parse(localStorage.getItem(key));
+      if (Array.isArray(saved)) return saved;
+      // Until December 2026 this was only the number of the latest exit
+      if (typeof saved === "number") return out.filter((c) => c.bootOrder <= saved).map((c) => c.id);
+    } catch (e) { /* storage unavailable or unreadable */ }
+    return seenBoots;
+  }
+
+  /** Castaways eliminated since this visitor last looked, oldest first. Records them
+      as seen straight away and never forgets one, so a ceremony can't play twice even
+      if Wikipedia takes an exit back for a while. A first visit returns none: the back
+      catalogue is not replayed. */
   function unseenBoots() {
     const out = bootsInOrder();
-    const latest = out.length ? out[out.length - 1].bootOrder : 0;
     const key = `posse:s${state.cast.season}:seenBoot`;
-    let seen = seenBoot;
+    const seen = savedBoots(key, out);
+    seenBoots = [...new Set([...(seen || []), ...out.map((c) => c.id)])];
     try {
-      const saved = localStorage.getItem(key);
-      if (saved !== null) seen = Number(saved);
-      localStorage.setItem(key, String(latest));
+      localStorage.setItem(key, JSON.stringify(seenBoots));
     } catch (e) { /* storage unavailable: remembered for this visit only */ }
-    seenBoot = latest;
-    if (seen === null || !Number.isFinite(seen)) return [];
-    const fresh = out.filter((c) => c.bootOrder > seen);
+    if (!seen) return [];
+    const fresh = out.filter((c) => !seen.includes(c.id));
     // Back after a long break: only the most recent exit plays
     return fresh.length > 2 ? fresh.slice(-1) : fresh;
   }
@@ -528,20 +581,24 @@
   }
 
   // ---------- data loading ----------
-  async function fetchJson(path) {
-    const res = await fetch(`${path}?t=${Date.now()}`, { cache: "no-store" });
-    if (!res.ok) throw new Error(`${path}: HTTP ${res.status}`);
-    return res.json();
+  async function fetchText(url, timeout) {
+    const stop = new AbortController();
+    const giveUp = setTimeout(() => stop.abort(), timeout);
+    try {
+      const res = await fetch(url, { cache: "no-store", signal: stop.signal });
+      if (!res.ok) throw new Error(`${url}: HTTP ${res.status}`);
+      return await res.text();
+    } finally {
+      clearTimeout(giveUp);
+    }
   }
 
   /** What the Wikipedia sync is up to, from GitHub's public API: when it last
       finished a check, and whether the episode-night watcher is running now. */
   async function fetchSyncStatus() {
     try {
-      const res = await fetch(`${RUNS_API}?per_page=30`, { cache: "no-store" });
-      if (!res.ok) return null;
-      const { workflow_runs: runs = [] } = await res.json();
-      const syncs = runs.filter((r) => r.event === "schedule" || r.event === "workflow_dispatch");
+      const { workflow_runs: runs = [] } = JSON.parse(await fetchText(`${RUNS_API}?per_page=30`, API_TIMEOUT_MS));
+      const syncs = runs.filter((r) => r.display_title !== "Deploy site");
       const live = syncs.some((r) => r.status === "in_progress"
         && Date.now() - Date.parse(r.run_started_at || r.created_at) > WATCHER_AGE_MS);
       const done = syncs.find((r) => r.status === "completed" && r.conclusion === "success");
@@ -564,6 +621,44 @@
     return syncCache;
   }
 
+  /** Brings the "Live" / "Last checked" number up to date, without redrawing the rest. */
+  async function updateSync() {
+    const sync = await syncStatus();
+    if (!sync) return;
+    const before = String(syncStat());
+    state.live = sync.live;
+    state.lastChecked = sync.checked || state.lastChecked;
+    if (String(syncStat()) !== before) $("hero-stats").lastElementChild.innerHTML = statText(syncStat());
+  }
+
+  function notice(...lines) {
+    const html = lines.map((line) => `<div class="notice">${esc(line)}</div>`).join("");
+    if (html === state.notice) return;   // screen readers would announce it again
+    state.notice = html;
+    $("error").innerHTML = html;
+  }
+
+  /** Puts new season data on the page, with a ceremony for anyone who has just left. */
+  async function update(cast, draft) {
+    const isUpdate = Boolean(state.rows);
+    state.cast = cast;
+    state.draft = draft;
+    try {
+      let queue = Council ? unseenBoots() : [];
+      if (Council && !isUpdate && !queue.length) queue = councilFromUrl();
+      const show = () => Council.play(queue.map(councilData)).catch(() => {});
+      // Live update: the ceremony first, then the standings change behind it
+      if (queue.length && isUpdate) await show();
+      renderAll();
+      notice(...pickProblems());
+      // First render: let the page arrive, then the ceremony
+      if (queue.length && !isUpdate) setTimeout(show, 1400);
+    } catch (err) {
+      console.error(err);
+      notice("Something in the season data is stopping this page from showing properly.");
+    }
+  }
+
   let loading = false, timer = 0;
 
   async function load() {
@@ -571,41 +666,28 @@
     // Nobody is looking at a hidden tab: it catches up the moment it is shown again
     if (document.hidden && state.cast) return;
     loading = true;
+    let next = RETRY_MS;
     try {
-      const [cast, draft, sync] = await Promise.all([
-        fetchJson("data/castaways.json"), fetchJson("data/draft.json"), syncStatus(),
-      ]);
-      const changed = cast.lastUpdated !== state.lastUpdated || !state.draft;
-      const live = sync ? sync.live : state.live;
-      const lastChecked = (sync && sync.checked) || state.lastChecked;
-      const heroChanged = live !== state.live || lastChecked !== state.lastChecked;
-      state.cast = cast;
-      state.draft = draft;
-      state.lastUpdated = cast.lastUpdated;
-      state.live = live;
-      state.lastChecked = lastChecked;
-      $("error").innerHTML = "";
-      if (changed) {
-        const isUpdate = Boolean(state.rows);
-        let queue = Council ? unseenBoots() : [];
-        if (Council && !isUpdate && !queue.length) queue = councilFromUrl();
-        const show = () => Council.play(queue.map(councilData)).catch(() => {});
-        // Live update: the ceremony first, then the standings change behind it
-        if (queue.length && isUpdate) await show();
-        renderAll();
-        // First render: let the page arrive, then the ceremony
-        if (queue.length && !isUpdate) setTimeout(show, 1400);
-      } else if (heroChanged) renderHero(false);
+      const files = await Promise.all(["castaways", "draft"].map((name) =>
+        fetchText(`data/${name}.json?t=${Date.now()}`, DATA_TIMEOUT_MS)));
+      const loaded = files.join();
+      if (loaded !== state.loaded) {
+        await update(...files.map((text) => JSON.parse(text)));
+        state.loaded = loaded;
+      }
+      // The page is drawn by now, so a slow answer from GitHub holds nothing up.
+      // Once the season is decided there is nothing to ask
+      if (seasonOver()) state.live = false;
+      else await updateSync();
+      // Check back sooner while the watcher is live
+      next = state.live ? LIVE_REFRESH_MS : REFRESH_MS;
     } catch (err) {
       console.error(err);
-      if (!state.cast) {
-        $("error").innerHTML = `<div class="notice">Couldn't load the season data. Try refreshing the page.</div>`;
-      }
+      if (!state.cast) notice("Couldn't load the season data. Trying again in a moment.");
     } finally {
       loading = false;
-      // Check back sooner while the watcher is live
       clearTimeout(timer);
-      timer = setTimeout(load, state.live ? LIVE_REFRESH_MS : REFRESH_MS);
+      timer = setTimeout(load, next);
     }
   }
 
