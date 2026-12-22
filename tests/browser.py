@@ -83,7 +83,14 @@ class Browser:
              "--no-first-run", "--hide-scrollbars", "--mute-audio", "about:blank"],
             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         port_file = Path(self.profile) / "DevToolsActivePort"
-        port = self._poll(lambda: port_file.is_file() and port_file.read_text().split("\n")[0], "the browser to start")
+
+        def read_port():
+            try:
+                return port_file.read_text().split("\n")[0]
+            except (FileNotFoundError, PermissionError):   # not there yet, or still being written
+                return None
+
+        port = self._poll(read_port, "the browser to start")
 
         def first_page():
             with urllib.request.urlopen(f"http://127.0.0.1:{port}/json/list", timeout=5) as reply:

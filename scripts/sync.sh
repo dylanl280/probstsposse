@@ -10,6 +10,9 @@
 #     scheduled run on Wednesday covers the episode. Only one watcher runs at a time.
 #
 # MODE=auto (default) picks between the two; MODE=watch watches for WATCH_MINUTES.
+#
+# Scheduled runs leave Wikipedia alone in the off-season: before the premiere, and once the
+# season is saved in the archive. Runs started by hand always check.
 set -euo pipefail
 
 MODE="${MODE:-auto}"
@@ -38,6 +41,33 @@ else
     watch_until=$(date -u -d "today 0$WINDOW_CLOSES_HOUR:00" +%s)
   fi
 fi
+
+# Where the season in data/castaways.json stands:
+#   upcoming   its premiere date hasn't come yet
+#   on         the show is airing
+#   decided    there's a winner, but Wikipedia may still correct the details
+#   archived   it's in data/seasons.json, so its results are final
+season_state() {
+  "$PYTHON" - "$(date -u +%F)" <<'PY'
+import json
+import sys
+
+def read(name):
+    with open(f"data/{name}.json", encoding="utf-8") as file:
+        return json.load(file)
+
+cast = read("castaways")
+if cast["season"] in [season["season"] for season in read("seasons")["seasons"]]:
+    state = "archived"
+elif any(castaway["status"] == "winner" for castaway in cast["castaways"]):
+    state = "decided"
+elif sys.argv[1] < cast["premiere"]:
+    state = "upcoming"
+else:
+    state = "on"
+print(state, end="")
+PY
+}
 
 # Counts other sync runs that have been going for over 3 minutes. A one-off sync
 # or a deploy finishes in well under a minute, so anything older is a watcher.
@@ -111,6 +141,18 @@ sync_once() {
 git config user.name "probstsposse-bot"
 git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
+state=on
+if [ "${GITHUB_EVENT_NAME:-}" = schedule ]; then
+  # If the data can't be read, carry on as if the season is on: a wasted check does no harm
+  state=$(season_state) || state=on
+fi
+
+if [ "$state" = upcoming ] || [ "$state" = archived ]; then
+  echo "Off-season (the season is $state): not checking Wikipedia."
+  heal_deploy
+  exit 0
+fi
+
 if [ "$watch_until" -le "$start" ]; then
   sync_once
   exit 0
@@ -118,6 +160,12 @@ fi
 
 if [ "$MODE" != "watch" ] && [ "$(watchers true)" != "0" ]; then
   echo "A watcher is already on duty; nothing to do."
+  exit 0
+fi
+
+if [ "$state" = decided ]; then
+  echo "The season has a winner, so one check is enough."
+  sync_once
   exit 0
 fi
 
