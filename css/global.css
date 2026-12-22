@@ -336,7 +336,8 @@ h4 {
   border-bottom: 1px solid var(--border);
 }
 
-.nav__inner { display: flex; align-items: center; gap: 8px; min-height: 56px; }
+/* A little wider than the page, so eight links fit beside the wordmark */
+.nav__inner { display: flex; align-items: center; gap: 8px; min-height: 56px; max-width: calc(var(--max-width) + 80px); }
 
 .nav__brand {
   display: inline-flex; align-items: center; gap: 8px;
@@ -364,6 +365,7 @@ h4 {
   color: var(--sandstone); text-decoration: none; white-space: nowrap;
   transition: color 0.2s ease, background 0.2s ease;
 }
+.nav__link[hidden] { display: none; }
 .nav__link .icon { transition: transform 0.35s var(--ease-spring); }
 
 /* Hover: gold illumination */
@@ -428,9 +430,10 @@ h4 {
 .nav__menu-btn[aria-expanded="true"] .nav__menu-open,
 .nav__menu-btn:not([aria-expanded="true"]) .nav__menu-close { display: none; }
 
-/* Mobile: a drop-down menu, but only once fx.js has wired the button (html.nav-js).
+/* Narrow screens: a drop-down menu, but only once fx.js has wired the button (html.nav-js).
+   fx.js closes the menu above the same width.
    Without JavaScript the links stay a scrolling strip, exactly as before */
-@media (max-width: 900px) {
+@media (max-width: 1170px) {
   html.nav-js .nav__menu-btn { display: inline-grid; }
   html.nav-js .nav__links {
     position: absolute; top: 100%; left: 0; right: 0;
@@ -452,8 +455,8 @@ h4 {
   }
 }
 
-/* Mid widths: drop the wordmark (the torch stays) so seven links fit */
-@media (min-width: 901px) and (max-width: 1100px) {
+/* Mid widths: drop the wordmark (the torch stays) so eight links fit */
+@media (min-width: 1171px) and (max-width: 1299px) {
   .nav__brand-text { display: none; }
 }
 
@@ -1013,6 +1016,9 @@ h4 {
   gap: 16px 12px;
 }
 
+/* The archive: the tribe that lasted gets a row to itself, above the ones with nobody left */
+.tribe--wide { grid-column: 1 / -1; }
+
 .tribe--yellow { --tribe-color: var(--toka-yellow); --tribe-ink: #1d1a0a; --tribe-accent: var(--toka-sky); }
 .tribe--purple { --tribe-color: var(--savu-purple); --tribe-ink: #fff; --tribe-accent: var(--savu-lime); }
 .tribe--pink { --tribe-color: var(--dina-pink); --tribe-ink: #fff; --tribe-accent: var(--dina-blush); }
@@ -1190,6 +1196,30 @@ button.boot__btn { cursor: pointer; }
 }
 .footer__switch:hover { color: var(--fire-gold); border-color: var(--fire-gold); }
 .footer__switch[hidden] { display: none; }
+
+/* ---------- Archive bar: says which season this is, and leads back ---------- */
+.archive-bar {
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+  font-size: 0.92rem;
+}
+.archive-bar__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2px 20px;
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+.archive-bar strong { color: var(--gold); }
+.archive-bar__links { display: flex; flex-wrap: wrap; gap: 0 20px; }
+.archive-bar a {
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: 36px;
+  color: var(--gold);
+}
 
 /* ---------- Loading / error ---------- */
 .notice {
@@ -1829,6 +1859,7 @@ html.vt-theme::view-transition-new(root) {
   .hero__torch,
   .council-embers,
   .smoke-veil,
+  .archive-bar a,
   .footer__switch {
     display: none !important;
   }

@@ -206,7 +206,7 @@
       button.focus();
     });
     // Back on a wide screen: make sure the drop-down is not left open
-    const wide = matchMedia("(min-width: 901px)");
+    const wide = matchMedia("(min-width: 1171px)");
     if (wide.addEventListener) wide.addEventListener("change", () => setOpen(false));
   }
 

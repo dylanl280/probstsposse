@@ -53,7 +53,7 @@ Sometimes a Wikipedia edit briefly makes someone who's out look active again. Th
 waits until the page has gone 30 minutes without an edit before bringing them back. If it
 can't check the latest edit time, it keeps their result. If more than two castaways would
 come back at once, the whole sync stops without saving changes. Use `--allow-revive` only
-for a correction Dylan has checked. It skips both limits.
+for a correction the owner has checked. It skips both limits.
 
 ## Fixing a status by hand
 

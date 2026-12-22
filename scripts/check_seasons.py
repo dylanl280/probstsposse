@@ -22,6 +22,8 @@ def read_records(path, key, problems, season=None):
         records = data.get(key)
         if not isinstance(records, list) or not all(isinstance(r, dict) for r in records):
             raise ValueError(f"expected a list of {key}")
+        if not records:
+            problems.append(f"{path}: the list of {key} is empty")
         return records
     except (OSError, ValueError) as exc:
         problems.append(f"{path}: {exc}")
@@ -37,7 +39,8 @@ def check_photo(season, person, field, problems):
             or ".." in value.split("/") or any(ch in value for ch in "\\%?#:\0")
             or not (ROOT / value).resolve().is_relative_to(ROOT / prefix)):
         problems.append(f"{label}: expected a path inside {prefix}, got {value!r}")
-    elif not (ROOT / value).is_file():
+    # Windows ignores upper and lower case in names but the live site doesn't, so compare the exact name
+    elif value not in {p.relative_to(ROOT).as_posix() for p in (ROOT / prefix).rglob("*") if p.is_file()}:
         problems.append(f"{label}: missing {value}")
 
 
