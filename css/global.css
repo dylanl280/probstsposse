@@ -642,8 +642,10 @@ h4 {
 }
 
 /* ---------- Standings table ---------- */
+/* If the table ever outgrows its card, it scrolls sideways instead of losing a column */
 .standings {
-  overflow: hidden;
+  overflow-x: auto;
+  overflow-y: hidden;
 }
 
 .standings__table {
@@ -700,6 +702,8 @@ h4 {
 .mini-pick img {
   width: 40px;
   height: 40px;
+  flex: none;
+  max-width: none;   /* with the global 100%, the table sizes this column as if the photo had no width */
   border-radius: 50%;
   object-fit: cover;
   object-position: center 30%;
@@ -1201,19 +1205,44 @@ button.boot__btn { cursor: pointer; }
 }
 
 /* ---------- Responsive ---------- */
+/* Tighter cells a little before the phone layout starts, so all five columns still fit */
+@media (max-width: 720px) {
+  .standings__table th,
+  .standings__table td {
+    padding: 12px 8px;
+  }
+}
+
 @media (max-width: 640px) {
   .col-hide-sm {
     display: none;
   }
 
-  .standings__table th,
-  .standings__table td {
-    padding: 12px 10px;
+  /* Same recipe as .visually-hidden: only the trophy shows, but "Champion" is still read out */
+  .rank__word {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
   }
 
   .rank {
     width: 40px;
     font-size: 1.25rem;
+  }
+
+  .standings__table th {
+    letter-spacing: 0.06em;
+  }
+
+  .standings .status::before {
+    display: none;
+  }
+
+  .mini-pick {
+    gap: 8px;
   }
 
   .mini-pick img {
@@ -1240,6 +1269,31 @@ button.boot__btn { cursor: pointer; }
 
   .tribe__body {
     grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+  }
+}
+
+/* Small phones: every pixel counts, but keep some air at the card's edges */
+@media (max-width: 400px) {
+  .standings__table th,
+  .standings__table td {
+    padding-left: 5px;
+    padding-right: 5px;
+  }
+
+  .standings__table :is(th, td):first-child { padding-left: 8px; }
+  .standings__table :is(th, td):last-child { padding-right: 8px; }
+
+  .player-name {
+    font-size: 0.95rem;
+  }
+}
+
+/* The smallest phones, and wide zoom levels: the photo sits above the name */
+@media (max-width: 359px) {
+  .mini-pick {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
   }
 }
 
