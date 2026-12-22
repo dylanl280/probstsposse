@@ -1,5 +1,5 @@
-"""Checks the real page in a headless browser: scoring, the standings layout, the ceremony
-and the motion and sound switches.
+"""Checks the real page in a headless browser: scoring, the standings layout, the ceremony,
+the motion and sound switches, and what happens when something goes wrong.
 
 Run everything with: python -m unittest discover -s tests
 
@@ -13,6 +13,7 @@ import os
 import threading
 import time
 import unittest
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from browser import Browser, find_browser
@@ -57,9 +58,11 @@ def season(**changes):
     return data
 
 
+STILL_IN = {"status": "active", "finish": None, "day": None, "episodeOut": None, "bootOrder": None}
+
+
 def mid_season():
-    still_in = {"status": "active", "finish": None, "day": None, "episodeOut": None, "bootOrder": None}
-    return season(**{who: still_in for who in FINALISTS})
+    return season(**{who: STILL_IN for who in FINALISTS})
 
 
 def draft_picks(data, player, winner, *others):
@@ -85,9 +88,12 @@ class SiteTest(unittest.TestCase):
         self.browser.reduced_motion(True)
         self.browser.send("Storage.clearDataForOrigin", origin=self.server.url.rstrip("/"), storageTypes="all")
 
-    def open(self, data=SEASON_51, query=""):
-        self.browser.fake(**data)
-        self.browser.open(self.server.url + query)
+    def open(self, data=SEASON_51, query="", until=".standings__table", **fakes):
+        self.browser.fake(**{**data, **fakes})
+        self.browser.open(self.server.url + query, until)
+
+    def text(self, selector):
+        return self.browser.js(f"return document.querySelector({selector!r}).textContent.trim()")
 
     def standings(self):
         return self.browser.js("""return [...document.querySelectorAll(".standings__table tbody tr")].map((row) =>
@@ -142,6 +148,14 @@ class LayoutTests(SiteTest):
                     self.browser.size(width)
                     self.assertEqual(self.browser.js(STANDINGS_LAYOUT), [])
 
+    def test_headline_boxes_hold_their_text(self):
+        self.open(draft_picks(season(), "Allie Salvucci", "sharonda", "eric", "devin"))
+        for width in self.WIDTHS:
+            with self.subTest(width=width):
+                self.browser.size(width)
+                self.assertEqual(self.browser.js("""return [...document.querySelectorAll(".stat__value")]
+                    .filter((value) => value.scrollWidth > value.clientWidth).map((value) => value.textContent)"""), [])
+
     def test_page_never_scrolls_sideways(self):
         self.open()
         for width in self.WIDTHS:
@@ -178,6 +192,31 @@ class CeremonyTests(SiteTest):
         time.sleep(2)   # it would start 1.4 seconds after the page draws
         self.assertFalse(self.browser.js(f"return Boolean({CEREMONY_OPEN})"))
 
+    def test_exit_taken_back_and_restored_does_not_replay(self):
+        self.open()
+        self.open(season(jelly=STILL_IN))
+        self.open()
+        time.sleep(2)
+        self.assertFalse(self.browser.js(f"return Boolean({CEREMONY_OPEN})"))
+
+    def test_plays_when_the_exit_with_that_number_was_someone_else(self):
+        self.open(mid_season())   # Jelly is the 18th out...
+        self.open(season(jelly=STILL_IN, eric=STILL_IN, devin={"status": "jury", "bootOrder": 18},
+                         sharonda={"status": "active"}))   # ...then it turns out to be Devin
+        self.browser.wait_for(CEREMONY_OPEN)
+        self.assertEqual(self.name(), next(c["name"] for c in SEASON_51["castaways"]["castaways"] if c["id"] == "devin"))
+
+    def test_live_update_plays_first_and_then_changes_the_page(self):
+        before = mid_season()
+        before["castaways"]["castaways"] = season(**{who: STILL_IN for who in (*FINALISTS, "jelly")})["castaways"]["castaways"]
+        self.open(before, fast=True)
+        self.browser.js(f"window.fakeAnswers.castaways = {json.dumps(mid_season()['castaways'])}")
+        self.browser.wait_for(CEREMONY_OPEN)
+        exits = "return document.querySelectorAll('.boot').length"
+        self.assertEqual(self.browser.js(exits), 17)
+        self.browser.press("Escape")
+        self.browser.wait_for("document.querySelectorAll('.boot').length === 18")
+
     def test_first_visit_does_not_replay_the_season(self):
         self.open()
         time.sleep(2)
@@ -208,6 +247,65 @@ class SwitchTests(SiteTest):
         self.open()
         self.assertEqual(self.browser.js("""return [document.documentElement.dataset.theme ?? "dark",
             document.getElementById("sound-toggle").getAttribute("aria-pressed")]"""), ["dark", "false"])
+
+
+def sync_run(minutes_ago, status="completed", title="Sync statuses"):
+    started = (datetime.now(timezone.utc) - timedelta(minutes=minutes_ago)).isoformat()
+    return {"display_title": title, "event": "schedule", "status": status, "created_at": started, "run_started_at": started,
+            "updated_at": started, "conclusion": "success" if status == "completed" else None}
+
+
+class TroubleTests(SiteTest):
+    SYNC = "#hero-stats .stat:last-child"
+
+    def test_page_draws_while_github_is_silent(self):
+        self.open(mid_season(), github="silent")
+        self.assertEqual(len(self.standings()), 8)
+        self.assertTrue(self.text(self.SYNC).endswith("Last update"))
+
+    def test_sync_label_follows_github(self):
+        deploy = sync_run(9, "in_progress", "Deploy site")
+        for label, runs in {"Last checked": [deploy, sync_run(20)],
+                            "Checking every 5 min": [deploy, sync_run(9, "in_progress"), sync_run(60)]}.items():
+            with self.subTest(label):
+                self.open(mid_season(), github={"workflow_runs": runs})
+                self.browser.wait_for(f"document.querySelector('{self.SYNC}').textContent.endsWith('{label}')")
+
+    def test_finished_season_is_never_live(self):
+        self.open(github={"workflow_runs": [sync_run(9, "in_progress")]})
+        time.sleep(0.5)
+        self.assertTrue(self.text(self.SYNC).endswith("Last update"))
+        self.assertEqual(self.browser.js("return window.githubCalls"), 0)
+
+    def test_failed_load_says_so_and_recovers(self):
+        for answer in (503, "silent"):
+            with self.subTest(answer):
+                self.open(castaways=answer, fast=True, until=".notice")
+                self.assertIn("Couldn't load the season data", self.text("#error"))
+                self.browser.js(f"window.fakeAnswers.castaways = {json.dumps(SEASON_51['castaways'])}")
+                self.browser.wait_for("document.querySelector('.standings__table')")
+                self.assertEqual(self.text("#error"), "")
+
+    def test_mistyped_pick_is_named_and_the_page_still_draws(self):
+        for name, data in {"final": season(), "mid-season": mid_season()}.items():
+            with self.subTest(name):
+                self.open(draft_picks(data, "Kiah", "mikee", "linnea", "devin"))
+                self.assertIn("Kiah's pick “mikee” isn't in the cast", self.text("#error"))
+                self.assertEqual(len(self.standings()), 8)
+                self.assertEqual(self.browser.js("return document.querySelectorAll('.cast-card').length"), 21)
+                self.assertEqual(self.browser.js("return document.querySelectorAll('.skeleton').length"), 0)
+
+    def test_every_tribe_has_a_filter(self):
+        self.open()
+        self.assertEqual(self.browser.js("return [...document.querySelectorAll('.chip')].map((chip) => chip.textContent)"),
+                         ["All", "Final three", "Out", "Toka", "Savu", "Tovuto", "Dina"])
+        self.browser.js("document.querySelector('[data-filter=\"tribe:dina\"]').click()")
+        self.assertEqual(self.browser.js("return [...document.querySelectorAll('.cast-card .castaway__name')].map((name) => name.textContent)"),
+                         ["Linnea"])
+
+    def test_nobody_is_still_in_after_the_finale(self):
+        self.open()
+        self.assertEqual(self.browser.js("return document.getElementById('main').innerHTML.match(/[^<>]*(still in|picks alive|remaining)[^<>]*/gi)"), None)
 
 
 del SiteTest   # the shared base class has no tests of its own

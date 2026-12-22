@@ -27,18 +27,23 @@ CANDIDATES = (
     "google-chrome", "chromium", "microsoft-edge",
 )
 
-# Answers for the page's requests: made-up season data where given, and always a refusal
-# from GitHub's API, so tests never depend on the network or use up its hourly limit
+# Answers for the page's requests, so tests never depend on the network or use up GitHub's
+# hourly limit. An answer is JSON data, an HTTP error number, or "silent" to never answer.
+# A test can change them while the page is open, through window.fakeAnswers
 FAKE_FETCH = """(() => {
-  const files = %s, real = window.fetch;
+  const answers = window.fakeAnswers = %s, realFetch = window.fetch, realTimeout = window.setTimeout;
+  window.githubCalls = 0;
   window.fetch = async (url, options) => {
-    url = String(url);
-    if (url.includes("api.github.com")) return new Response("{}", { status: 403 });
-    for (const name in files) {
-      if (url.includes(`data/${name}.json`)) return new Response(JSON.stringify(files[name]));
+    const name = String(url).includes("api.github.com") ? "github" : /data\\/(\\w+)\\.json/.exec(url)?.[1];
+    if (name === "github") window.githubCalls++;
+    if (!(name in answers)) return realFetch(url, options);
+    const answer = answers[name];
+    if (answer === "silent") {
+      return new Promise((_, reject) => options.signal?.addEventListener("abort", () => reject(options.signal.reason)));
     }
-    return real(url, options);
+    return typeof answer === "number" ? new Response("{}", { status: answer }) : new Response(JSON.stringify(answer));
   };
+  if (%s) window.setTimeout = (run, wait, ...rest) => realTimeout(run, wait >= 5000 ? wait / 100 : wait, ...rest);
 })()"""
 
 
@@ -181,12 +186,15 @@ class Browser:
         """Waits until a JavaScript expression is true."""
         self._poll(lambda: self.js(f"return Boolean({expression})"), expression, seconds)
 
-    def fake(self, **files):
-        """From the next open(): fake(castaways={...}, draft={...}) replaces those data files."""
+    def fake(self, github=403, fast=False, **files):
+        """From the next open(): fake(castaways={...}, draft={...}) replaces those data files.
+        GitHub's API refuses unless given another answer. `fast` makes the page's waits of
+        5 seconds or more 100 times shorter."""
         if self.fake_id:
             self.send("Page.removeScriptToEvaluateOnNewDocument", identifier=self.fake_id)
         self.fake_id = self.send("Page.addScriptToEvaluateOnNewDocument",
-                                 source=FAKE_FETCH % json.dumps(files))["identifier"]
+                                 source=FAKE_FETCH % (json.dumps({"github": github, **files}),
+                                                      json.dumps(fast)))["identifier"]
 
     def size(self, width, height=800):
         self.send("Emulation.setDeviceMetricsOverride", width=width, height=height,
@@ -196,14 +204,14 @@ class Browser:
         self.send("Emulation.setEmulatedMedia", features=[
             {"name": "prefers-reduced-motion", "value": "reduce" if on else "no-preference"}])
 
-    def open(self, url):
+    def open(self, url, until=".standings__table"):
         """Loads the page and waits until the standings are drawn and the fonts are in."""
         self.events.clear()
         # Leaving first means the old page can't be mistaken for the new one
         self.send("Page.navigate", url="about:blank")
         self.wait_for("location.href === 'about:blank'")
         self.send("Page.navigate", url=url)
-        self.wait_for("document.readyState === 'complete' && document.querySelector('.standings__table')", 20)
+        self.wait_for(f"document.readyState === 'complete' && document.querySelector({json.dumps(until)})", 20)
         self.js("await document.fonts.ready")
         self.check_errors()
 
