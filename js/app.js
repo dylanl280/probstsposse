@@ -277,9 +277,18 @@
       ? "Final results: champion first, then points, then whose winner pick finished higher."
       : "Ranked by picks still in the game, then by whose winner pick has lasted longest. Points are awarded at the finale.";
 
+    // Phones only have room for four columns: mid-season the torches tell the story,
+    // after the finale the points do
+    const aliveCol = over ? "col-hide-sm" : "";
+    const outcomeCol = over ? "" : "col-hide-sm";
+
     const body = rows.map((r, i) => {
       const w = r.winnerPick;
       const wOut = statusOf(w).out;
+      // The word "Champion" is for wide screens and screen readers; phones show the trophy
+      const rank = r.champion && over
+        ? `<span aria-hidden="true">🏆</span><span class="rank__word"> Champion</span>`
+        : esc(rankLabel(r));
       const outcome = over
         ? `<span class="status status--${r.champion ? "gold" : "active"}">${r.points} pt${r.points === 1 ? "" : "s"}</span>`
         : wOut
@@ -287,7 +296,7 @@
           : `<span class="status status--active">Winner pick alive</span>`;
       return `
         <tr${r.champion && over ? ` class="is-champion"` : ""} data-key="${esc(slug(r.player.name))}" style="--d:${i * 60}ms">
-          <td class="rank rank--${r.rank}">${esc(rankLabel(r))}</td>
+          <td class="rank rank--${r.rank}">${rank}</td>
           <td><span class="player-name">${esc(r.player.name)}</span></td>
           <td>
             <span class="mini-pick${wOut ? " is-out" : ""}" style="${tribeStyle(w.tribe)}">
@@ -295,8 +304,8 @@
               <span>${esc(w.shortName)}</span>
             </span>
           </td>
-          <td>${torches(r.alive)}</td>
-          <td class="${over ? "" : "col-hide-sm"}">${outcome}</td>
+          <td class="${aliveCol}">${torches(r.alive)}</td>
+          <td class="${outcomeCol}">${outcome}</td>
         </tr>`;
     }).join("");
 
@@ -306,8 +315,8 @@
           <th scope="col">Rank</th>
           <th scope="col">Player</th>
           <th scope="col">Winner pick</th>
-          <th scope="col">Picks alive</th>
-          <th scope="col" class="${over ? "" : "col-hide-sm"}">${over ? "Points" : "Status"}</th>
+          <th scope="col" class="${aliveCol}">Picks alive</th>
+          <th scope="col" class="${outcomeCol}">${over ? "Points" : "Status"}</th>
         </tr></thead>
         <tbody>${body}</tbody>
       </table>`;
